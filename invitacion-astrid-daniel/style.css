@@ -652,3 +652,89 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--rose); outline-
 .seal-initials, .seal-caption { position:relative; z-index:3; }
 
 .seal-tap-1 .seal-fracture .crack-first { opacity:1; }
+
+
+/* Confirmación de asistencia: papel editorial con acentos botánicos. */
+.rsvp-card {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  width:min(100%, 560px);
+  margin:24px auto;
+  padding:30px 22px 25px;
+  border:1px solid #c8bd9d;
+  outline:1px solid #e0d9c6;
+  outline-offset:-7px;
+  border-radius:5px;
+  background:
+    radial-gradient(ellipse at 50% 0%,#ffffffc9,transparent 70%),
+    linear-gradient(145deg,#f5f1e4,#fffdf7 52%,#f1eddf);
+  box-shadow:0 15px 35px #4c50381a, inset 0 0 28px #ded6bb2b;
+  text-align:center;
+}
+.rsvp-card:before,.rsvp-card:after {
+  position:absolute;
+  z-index:-1;
+  color:#829174;
+  opacity:.38;
+  font:2.7rem/1 var(--serif);
+  pointer-events:none;
+}
+.rsvp-card:before { content:"❧"; top:12px; left:17px; transform:rotate(-28deg); }
+.rsvp-card:after { content:"❧"; right:17px; bottom:9px; transform:rotate(152deg); }
+.rsvp-flourish {
+  display:block;
+  margin:0 auto 8px;
+  color:#a28c5e;
+  font:1.65rem/1 var(--serif);
+}
+.rsvp-card h2 {
+  margin:0;
+  color:#445741;
+  font:400 clamp(2rem,8vw,2.65rem)/1.05 var(--script);
+}
+.rsvp-copy {
+  max-width:390px;
+  margin:13px auto 20px;
+  color:#6f6c61;
+  font:italic 1.08rem/1.5 var(--serif);
+}
+.rsvp-button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:13px;
+  min-width:min(100%,260px);
+  min-height:54px;
+  padding:13px 22px;
+  border:1px solid #53694f;
+  border-radius:999px;
+  color:#fffdf5;
+  background:linear-gradient(135deg,#77886d,#526a50);
+  box-shadow:0 7px 17px #3c4c392b,inset 0 1px #ffffff45;
+  text-decoration:none;
+  font:600 .78rem var(--sans);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  transition:transform .2s ease,box-shadow .2s ease,filter .2s ease;
+}
+.rsvp-button:hover {
+  transform:translateY(-2px);
+  filter:brightness(1.05);
+  box-shadow:0 10px 22px #3c4c3938,inset 0 1px #ffffff45;
+}
+.rsvp-button:active { transform:translateY(0) scale(.985); }
+.rsvp-arrow { color:#f0dfb5; font-size:1rem; }
+.rsvp-note {
+  margin:13px 0 0;
+  color:#868071;
+  font:italic .95rem var(--serif);
+}
+@media(max-width:480px) {
+  .rsvp-card { padding:27px 17px 23px; }
+  .rsvp-card:before { left:10px; }
+  .rsvp-card:after { right:10px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .rsvp-button { transition:none; }
+}
