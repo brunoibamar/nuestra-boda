@@ -628,3 +628,16 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--rose); outline-
 @media (prefers-reduced-motion:reduce) {
   .seal-fracture, .seal-fracture g { transition:none; }
 }
+
+
+/* Mantener la red de fisuras dentro del medallón circular. */
+.seal-fracture {
+  overflow:hidden; border-radius:50%; clip-path:circle(49% at 50% 50%);
+}
+.seal-fracture .crack-first { opacity:0; }
+.seal-fracture .crack-second,
+.seal-fracture .crack-third { opacity:0; }
+.seal-tap-1 .seal-fracture .crack-first { opacity:.88; }
+.seal-tap-2 .seal-fracture .crack-first { opacity:1; }
+.seal-tap-2 .seal-fracture .crack-second { opacity:.94; }
+.envelope-stage.is-opening .seal-fracture .crack-third { opacity:1; }
