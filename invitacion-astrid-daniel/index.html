@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f2eee8">
+  <meta name="description" content="Astrid y Daniel te invitan a celebrar su boda el 20 de marzo de 2027.">
+  <title>Astrid & Daniel · Nuestra boda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#invitacion">Saltar a los detalles de la invitación</a>
+  <main>
+    <section class="opening" id="inicio" aria-labelledby="opening-title">
+      <div class="opening-backdrop" aria-hidden="true">
+        <div class="leaf leaf-one"></div>
+        <div class="leaf leaf-two"></div>
+        <div class="sun-disk"></div>
+      </div>
+      <div class="opening-copy">
+        <p class="eyebrow">Una celebración para compartir</p>
+        <h1 id="opening-title">¡Nos casamos!</h1>
+        <p class="opening-instruction">Toca el sello para abrir nuestra invitación</p>
+      </div>
+
+      <div class="envelope-stage" id="envelope-stage">
+        <div class="envelope" id="envelope" aria-hidden="true">
+          <div class="envelope-back"></div>
+          <div class="letter-peek">
+            <span class="letter-kicker">Nuestra boda</span>
+            <span class="letter-mini-names">Astrid <i>&amp;</i> Daniel</span>
+            <span class="letter-mini-date">20 · 03 · 2027</span>
+          </div>
+          <div class="envelope-pocket"></div>
+          <div class="envelope-front"></div>
+          <div class="envelope-flap"></div>
+          <span class="seal-crack seal-crack-one"></span>
+          <span class="seal-crack seal-crack-two"></span>
+          <button class="wax-seal" id="wax-seal" type="button" aria-label="Tocar el sello para abrir la invitación">
+            <span class="seal-initials">A<span>&amp;</span>D</span>
+            <span class="seal-caption">20 · III · 27</span>
+          </button>
+        </div>
+      </div>
+
+      <button class="open-button" id="open-button" type="button">
+        Abrir invitación <span aria-hidden="true">✦</span>
+      </button>
+      <p class="opening-note" id="opening-note" aria-live="polite">Un día especial merece abrirse despacio</p>
+      <a class="scroll-cue" href="#invitacion" id="scroll-cue" hidden>Ver invitación <span aria-hidden="true">↓</span></a>
+    </section>
+
+    <section class="photo-interlude" id="photo-interlude" aria-label="Fotografía de Astrid y Daniel" hidden>
+      <div class="photo-frame" data-photo-slot>
+        <div class="photo-placeholder" aria-hidden="true">
+          <span class="placeholder-sun"></span>
+          <span class="placeholder-arch"></span>
+          <span class="placeholder-copy">Aquí irá su fotografía</span>
+        </div>
+        <img class="replaceable-photo" data-photo="assets/foto-pareja.jpg" alt="Astrid y Daniel" hidden>
+        <span class="photo-frame-caption">Astrid <i>&amp;</i> Daniel</span>
+      </div>
+      <p class="photo-note">Nuestra historia, nuestro día</p>
+    </section>
+
+    <section class="invitation" id="invitacion" aria-labelledby="names-heading" hidden>
+      <div class="paper-edge paper-edge-top" aria-hidden="true"></div>
+      <header class="invitation-header unfold-card">
+        <p class="eyebrow">Con mucha alegría</p>
+        <p class="script-names" id="names-heading">Astrid <span>&amp;</span> Daniel</p>
+        <p class="invitation-message">Nos encantaría celebrar este día tan especial junto a ti.</p>
+      </header>
+
+      <div class="date-ribbon unfold-card" aria-label="Sábado 20 de marzo de 2027">
+        <span class="date-side">Sábado</span>
+        <span class="date-rule" aria-hidden="true"></span>
+        <span class="date-month">Marzo</span>
+        <strong class="date-number">20</strong>
+        <span class="date-year">2027</span>
+        <span class="date-rule" aria-hidden="true"></span>
+        <span class="date-side">5:00 pm</span>
+      </div>
+
+      <div class="countdown unfold-card" aria-live="polite">
+        <span class="eyebrow">Falta</span>
+        <strong id="countdown">—</strong>
+        <span>para celebrar juntos</span>
+      </div>
+
+      <section class="detail-card venue-card unfold-card" aria-labelledby="venue-title">
+        <p class="eyebrow">El lugar</p>
+        <h2 id="venue-title">Jardín Los Tabachines</h2>
+        <p>Del Ejido 49, Acapantzingo<br>Cuernavaca, Morelos</p>
+        <p class="event-label">Ceremonia y recepción</p>
+        <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=Jard%C3%ADn+Los+Tabachines%2C+Cuernavaca%2C+Morelos" target="_blank" rel="noopener">Abrir ubicación en Maps <span aria-hidden="true">↗</span></a>
+      </section>
+
+      <section class="detail-card timeline-card unfold-card" aria-labelledby="timeline-title">
+        <p class="eyebrow">Así viviremos el día</p>
+        <h2 id="timeline-title">Itinerario</h2>
+        <ol class="timeline">
+          <li><span class="timeline-dot" aria-hidden="true"></span><div><h3>Ceremonia religiosa</h3><time>5:00 pm</time></div></li>
+          <li><span class="timeline-dot" aria-hidden="true"></span><div><h3>Cóctel de bienvenida</h3><time>6:00 pm</time></div></li>
+          <li><span class="timeline-dot" aria-hidden="true"></span><div><h3>Cena</h3><time>7:00 pm</time></div></li>
+          <li><span class="timeline-dot" aria-hidden="true"></span><div><h3>Fin del evento</h3><time>1:00 am</time></div></li>
+        </ol>
+      </section>
+
+      <section class="detail-card attire-card unfold-card" aria-labelledby="attire-title">
+        <p class="eyebrow">Código de vestimenta</p>
+        <h2 id="attire-title">Tonos pastel</h2>
+        <p>Nos encantará verte en tonos pastel para crear juntos un ambiente armonioso y especial.</p>
+        <p class="attire-note">Por favor, evita mezclilla y los colores blanco, negro y rojo.</p>
+        <div class="palette" aria-label="Paleta sugerida: rosa, lavanda, verde salvia y azul claro">
+          <span style="--swatch:#e8c8cb"></span><span style="--swatch:#d9cfe4"></span><span style="--swatch:#c6d1c0"></span><span style="--swatch:#c8d5e5"></span>
+        </div>
+      </section>
+
+      <section class="detail-card song-card unfold-card" aria-labelledby="song-title">
+        <p class="eyebrow">Nuestra canción</p>
+        <h2 id="song-title">Thinking Out Loud</h2>
+        <p>Ed Sheeran</p>
+        <div class="video-frame">
+          <iframe id="song-player" title="Ed Sheeran — Thinking Out Loud, video con letra" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <p class="song-note">La música comienza cuando abres la invitación. Puedes pausarla desde el reproductor.</p>
+      </section>
+
+      <section class="closing-card unfold-card">
+        <span class="closing-flower" aria-hidden="true">✿</span>
+        <p>Gracias por acompañarnos</p>
+        <p class="script-signoff">Astrid <span>&amp;</span> Daniel</p>
+        <p class="closing-date">20 · MARZO · 2027</p>
+      </section>
+      <div class="paper-edge paper-edge-bottom" aria-hidden="true"></div>
+    </section>
+  </main>
+  <footer class="site-footer">Hecho con cariño para celebrar a Astrid y Daniel</footer>
+</body>
+</html>
