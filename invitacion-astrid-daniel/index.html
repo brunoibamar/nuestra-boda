@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=garden3tap">
-  <script src="app.js?v=garden3tap" defer></script>
+  <link rel="stylesheet" href="style.css?v=botanical-flow-1">
+  <script src="app.js?v=botanical-flow-1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#invitacion">Saltar a los detalles de la invitación</a>
@@ -20,6 +20,7 @@
         <div class="leaf leaf-one"></div>
         <div class="leaf leaf-two"></div>
         <div class="sun-disk"></div>
+        <img class="botanical-garland opening-garland" src="assets/botanical-olive-garland.png" alt="" aria-hidden="true">
       </div>
       <button class="music-control" id="music-control" type="button" aria-label="La música comenzará al abrir el sobre" aria-pressed="false" hidden><span class="music-control-icon" aria-hidden="true">♫</span><span id="music-label">Pausar música</span></button>
       <div class="opening-copy">
@@ -34,6 +35,12 @@
           <div class="letter-peek"><span class="letter-peek-ornament" aria-hidden="true">✿</span></div>         <div class="envelope-pocket"></div>
           <div class="envelope-front"></div>
           <div class="envelope-flap"></div>
+          <div class="envelope-inscription" id="envelope-inscription" aria-hidden="true">
+            <span class="inscription-kicker">Con alegría te invitamos</span>
+            <span class="inscription-names">Astrid <i>&amp;</i> Daniel</span>
+            <span class="inscription-date">Sábado · 20 de marzo · 2027</span>
+            <span class="inscription-flower" aria-hidden="true">✿</span>
+          </div>
           <span class="seal-crack seal-crack-one"></span>
           <span class="seal-crack seal-crack-two"></span>
           <button class="wax-seal" id="wax-seal" type="button" aria-label="Tocar el sello para abrir la invitación">
@@ -77,6 +84,20 @@
         <span class="date-side">5:00 pm</span>
       </div>
 
+      <section class="photo-showcase detail-card unfold-card" aria-labelledby="photo-showcase-title">
+        <p class="eyebrow">Un recuerdo para compartir</p>
+        <h2 id="photo-showcase-title">Nuestra fotografía</h2>
+        <div class="photo-frame photo-gallery-frame" data-photo-slot>
+          <div class="photo-placeholder" aria-hidden="true">
+            <span class="placeholder-sun"></span><span class="placeholder-arch"></span>
+            <span class="placeholder-copy">Aquí irá su fotografía</span>
+          </div>
+          <img class="replaceable-photo" data-photo="assets/foto-pareja.jpg" alt="Fotografía de Astrid y Daniel" hidden>
+          <span class="photo-frame-caption">Astrid <i>&amp;</i> Daniel</span>
+        </div>
+        <p class="photo-gallery-note">Pronto compartiremos una imagen muy especial de este día.</p>
+      </section>
+
       <div class="countdown unfold-card" aria-live="polite">
         <span class="eyebrow">Falta</span>
         <strong id="countdown">—</strong>
@@ -85,6 +106,11 @@
 
       <section class="detail-card venue-card unfold-card" aria-labelledby="venue-title">
         <p class="eyebrow">El lugar</p>
+        <div class="venue-visual" aria-hidden="true">
+          <span class="venue-sun"></span><span class="venue-horizon"></span>
+          <img src="assets/botanical-olive-garland.png" alt="">
+          <span class="venue-caption">Un jardín para celebrar</span>
+        </div>
         <h2 id="venue-title">Jardín Los Tabachines</h2>
         <p>Del Ejido 49, Acapantzingo<br>Cuernavaca, Morelos</p>
         <p class="event-label">Ceremonia y recepción</p>
@@ -95,11 +121,11 @@
         <p class="eyebrow">Así viviremos el día</p>
         <h2 id="timeline-title">Itinerario</h2>
         <ol class="timeline">
-          <li><span class="timeline-dot" aria-hidden="true"></span><div><h3>Ceremonia religiosa</h3><time>5:00 pm</time></div></li>
-          <li><span class="timeline-dot" aria-hidden="true"></span><div><h3>Cóctel de bienvenida</h3><time>6:00 pm</time></div></li>
-          <li><span class="timeline-dot" aria-hidden="true"></span><div><h3>Cena</h3><time>7:00 pm</time></div></li>
-          <li><span class="timeline-dot" aria-hidden="true"></span><div><h3>Fin del evento</h3><time>1:00 am</time></div></li>
-        </ol>
+          <li><span class="timeline-dot" aria-hidden="true"></span><details class="event-detail"><summary><h3>Ceremonia religiosa</h3><time>5:00 pm</time></summary><p>Nos reuniremos para acompañar a Astrid y Daniel en su ceremonia y celebrar su unión en un momento íntimo y lleno de significado.</p></details></li>
+          <li><span class="timeline-dot" aria-hidden="true"></span><details class="event-detail"><summary><h3>Cóctel de bienvenida</h3><time>6:00 pm</time></summary><p>Al terminar la ceremonia, habrá bebidas y bocadillos para convivir, saludar a los novios y compartir las primeras fotografías del día.</p></details></li>
+          <li><span class="timeline-dot" aria-hidden="true"></span><details class="event-detail"><summary><h3>Cena</h3><time>7:00 pm</time></summary><p>Será un momento para sentarnos a la mesa, brindar y disfrutar juntos. Los detalles del menú se agregarán cuando estén confirmados.</p></details></li>
+          <li><span class="timeline-dot" aria-hidden="true"></span><details class="event-detail"><summary><h3>Fin del evento</h3><time>1:00 am</time></summary><p>Nos despediremos agradeciendo su compañía y por formar parte de un día que recordaremos con mucho cariño.</p></details></li>
+        </ol>   </ol>
       </section>
 
       <section class="detail-card attire-card unfold-card" aria-labelledby="attire-title">

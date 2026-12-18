@@ -459,3 +459,73 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--rose); outline-
   50% { translate:3px -1px; }
   75% { translate:-2px 0; }
 }
+
+
+/* Guirnalda botánica y presentación editorial del sobre. */
+.opening-garland {
+  position:absolute; top:-4%; left:-8%; width:116%; height:auto;
+  opacity:.68; object-fit:contain; mix-blend-mode:multiply;
+}
+.opening-copy { z-index:2; }
+.envelope-stage { z-index:1; }
+.envelope-stage:before,.envelope-stage:after {
+  content:""; position:absolute; z-index:8; pointer-events:none; width:40%; height:45%;
+  background:url("assets/botanical-olive-garland.png") no-repeat left center / 220% auto;
+  opacity:.74; filter:drop-shadow(0 3px 4px #46503c20);
+}
+.envelope-stage:before { left:-12%; top:-20%; transform:rotate(-16deg); }
+.envelope-stage:after { right:-12%; bottom:-18%; transform:rotate(164deg); }
+.envelope { filter:drop-shadow(0 22px 25px #35433338); }
+.envelope-back {
+  background:linear-gradient(135deg,#ffffff50,transparent 45%),repeating-linear-gradient(45deg,#f4f0e3 0 12px,#e8e2d1 13px 14px);
+}
+.envelope-front { background:linear-gradient(160deg,#fbf8ed,#e5ddc8); }
+.envelope-flap { transition:transform .95s cubic-bezier(.18,.78,.22,1),z-index 0s .5s,filter .6s; }
+.envelope-stage.is-opening .envelope-flap { filter:drop-shadow(0 9px 9px #39473545); }
+.envelope-inscription {
+  position:absolute; z-index:4; left:12%; right:12%; top:11%; height:73%;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;
+  padding:12px 9px; border:1px solid #c6b98e;
+  background:linear-gradient(145deg,#fffdf3,#f1ecdc);
+  box-shadow:0 9px 18px #4443312c;
+  opacity:0; transform:translateY(22%) scale(.84); pointer-events:none;
+  transition:opacity .55s,transform .8s cubic-bezier(.16,.8,.2,1);
+}
+.envelope-stage.show-inscription .envelope-inscription { opacity:1; transform:translateY(-11%) scale(1); }
+.envelope-stage.show-inscription .letter-peek { opacity:0; }
+.inscription-kicker { color:#78856a; font:600 .58rem var(--sans); letter-spacing:.18em; text-transform:uppercase; }
+.inscription-names { color:#405a45; font:400 clamp(1.9rem,7vw,2.5rem)/.92 var(--script); }
+.inscription-names i { color:#b8a573; font:italic .8em var(--serif); }
+.inscription-date { color:#716b5c; font:500 .57rem var(--sans); letter-spacing:.12em; text-transform:uppercase; }
+.inscription-flower { margin-top:2px; color:#9a9d76; font:1rem var(--serif); }
+.opening.is-names-leaving .opening-copy { opacity:0; }
+.photo-interlude { transform-origin:50% 52%; transition:opacity .65s ease,transform .72s cubic-bezier(.2,.75,.25,1); }
+.photo-interlude.is-returning { opacity:0; transform:scale(.16); }
+.venue-visual {
+  position:relative; height:145px; margin:15px -12px 18px; overflow:hidden;
+  border:1px solid #c9c0a1; border-radius:4px;
+  background:linear-gradient(180deg,#e1e8dd 0%,#f2e9d5 58%,#b9c5a8 59%,#798d6d 100%);
+}
+.venue-sun { position:absolute; width:48px; height:48px; top:20px; right:17%; border-radius:50%; background:#efdfb6bb; filter:blur(1px); }
+.venue-horizon {
+  position:absolute; inset:30% 0 0;
+  background:linear-gradient(180deg,transparent 0 37%,#657a5f 38% 42%,transparent 43%),linear-gradient(100deg,#75866c,#a9b196 32%,#71866b 68%,#869275);
+  clip-path:polygon(0 38%,16% 28%,31% 40%,50% 20%,70% 36%,84% 21%,100% 32%,100% 100%,0 100%);
+}
+.venue-visual img { position:absolute; inset:-20% -10% auto; width:120%; opacity:.6; }
+.venue-caption { position:absolute; bottom:10px; left:0; right:0; color:#fffdf0; text-align:center; text-shadow:0 1px 5px #263326a8; font:italic 1.15rem var(--serif); }
+.photo-showcase { margin-top:24px; background:linear-gradient(145deg,#f3f1e5,#fffdf7); }
+.photo-gallery-frame { margin:17px auto 18px; }
+.photo-gallery-note { color:#78776c !important; font:italic 1rem var(--serif) !important; }
+.timeline li > details { flex:1 1 auto; min-width:0; }
+.event-detail summary { display:flex; align-items:baseline; justify-content:space-between; gap:12px; cursor:pointer; list-style:none; }
+.event-detail summary::-webkit-details-marker { display:none; }
+.event-detail summary:after { content:"+"; flex:0 0 auto; color:#869276; font:1rem var(--sans); }
+.event-detail[open] summary:after { content:"−"; }
+.event-detail h3 { display:block; flex:1; min-width:0; margin:0; color:#4c6049; font:500 1.28rem var(--script); }
+.event-detail time { white-space:nowrap; color:#8b8478; font:italic 1rem var(--serif); }
+.event-detail > p { margin:10px 0 0; color:#706e63; font:italic .98rem/1.55 var(--serif); }
+@media (prefers-reduced-motion:reduce) {
+ .envelope-stage:before,.envelope-stage:after { display:none; }
+ .photo-interlude.is-returning { transform:none; }
+}

@@ -4,7 +4,7 @@ Versión móvil inspirada en la invitación de Canva, con identidad de jardín e
 
 ## Apertura
 
-Toca el sello tres veces. Vibra en Android cuando el dispositivo lo permite y muestra pequeñas grietas; al tercer toque se rompe y abre el sobre. Después aparece la foto de la pareja durante tres segundos y la invitación se desenrolla. «Volver al sobre» reinicia la experiencia.
+Toca el sello tres veces. Vibra en Android cuando el dispositivo lo permite y muestra pequeñas grietas; al tercer toque se rompe y abre el sobre. Primero aparecen los nombres y la fecha, después la foto permanece tres segundos y regresa visualmente al sobre antes de desplegarse la invitación. «Volver al sobre» reinicia la experiencia.
 
 ## Música
 
@@ -16,9 +16,13 @@ Si el archivo aún no está presente, el control indicará que falta agregarlo. 
 
 ## Fotografías
 
-La foto de pareja de la apertura se sustituye al agregar:
+La foto de pareja de la apertura y la sección permanente «Nuestra fotografía» se sustituyen al agregar:
 
 assets/foto-pareja.jpg
+
+## Detalles visuales
+
+Una guirnalda botánica de olivo y flores claras aporta textura al sobre y al marco ornamental del jardín. Este marco se podrá sustituir más adelante por una foto real de Jardín Los Tabachines.
 
 ## Vestimenta
 
@@ -26,4 +30,4 @@ Las sugerencias se dividen entre mujeres y hombres y enlazan al tablero de Pinte
 
 ## Contenido
 
-Nombres, fecha, lugar, itinerario, vestimenta y Maps están en index.html. Animaciones, audio y cuenta regresiva están en app.js y style.css.
+Nombres, fecha, lugar, itinerario, vestimenta y Maps están en index.html. Las descripciones del itinerario se abren al tocar cada momento. Animaciones, audio y cuenta regresiva están en app.js y style.css.

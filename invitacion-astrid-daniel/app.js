@@ -1,6 +1,7 @@
 const opening = document.getElementById("inicio");
 const stage = document.getElementById("envelope-stage");
 const seal = document.getElementById("wax-seal");
+const inscription = document.getElementById("envelope-inscription");
 const note = document.getElementById("opening-note");
 const photoInterlude = document.getElementById("photo-interlude");
 const invitation = document.getElementById("invitacion");
@@ -101,14 +102,22 @@ async function openInvitation() {
   stage.classList.add("is-opening");
   startMusic();
 
-  await wait(1120);
+  await wait(680);
+  stage.classList.add("show-inscription");
+  inscription.setAttribute("aria-hidden", "false");
+  note.textContent = "Astrid & Daniel · Sábado 20 de marzo de 2027";
+  await wait(2350);
+
   revealPhoto();
+  opening.classList.add("is-names-leaving");
   await wait(3000);
 
-  photoInterlude.classList.add("is-leaving");
-  await wait(650);
+  photoInterlude.classList.add("is-returning");
+  stage.classList.add("photo-returning");
+  note.textContent = "La invitación se despliega…";
+  await wait(760);
   photoInterlude.hidden = true;
-  photoInterlude.classList.remove("is-visible", "is-leaving");
+  photoInterlude.classList.remove("is-visible", "is-leaving", "is-returning");
 
   opening.classList.add("is-hidden");
   invitation.hidden = false;
@@ -138,9 +147,10 @@ function returnToEnvelope() {
   invitation.hidden = true;
   invitation.setAttribute("aria-hidden", "true");
   photoInterlude.hidden = true;
-  photoInterlude.classList.remove("is-visible", "is-leaving");
-  opening.classList.remove("is-hidden", "is-opening");
-  stage.classList.remove("is-opening");
+  photoInterlude.classList.remove("is-visible", "is-leaving", "is-returning");
+  opening.classList.remove("is-hidden", "is-opening", "is-names-leaving");
+  stage.classList.remove("is-opening", "show-inscription", "photo-returning");
+  inscription.setAttribute("aria-hidden", "true");
   seal.disabled = false;
   stage.classList.remove("seal-tap-1", "seal-tap-2");
   tapCount = 0;
