@@ -125,9 +125,6 @@ async function openInvitation() {
   invitation.setAttribute("aria-hidden", "false");
   requestAnimationFrame(() => {
     invitation.classList.add("is-unfolding");
-    invitation.querySelectorAll(".unfold-card").forEach((card, index) => {
-      card.style.setProperty("--unfold-delay", (index * 135) + "ms");
-    });
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 }
@@ -172,6 +169,22 @@ storyDialog?.addEventListener("click", event => {
 });
 
 const timeline = document.querySelector(".timeline");
+// Cada sección aparece suavemente cuando entra en pantalla al desplazarse.
+const unfoldCards = [...document.querySelectorAll(".unfold-card")];
+if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: "0px 0px -7% 0px" });
+  unfoldCards.forEach(card => revealObserver.observe(card));
+} else {
+  unfoldCards.forEach(card => card.classList.add("is-visible"));
+}
+
 const timelineItems = [...document.querySelectorAll(".timeline li")];
 if (timeline && timelineItems.length && "IntersectionObserver" in window) {
   const updateActiveTimeline = () => {
