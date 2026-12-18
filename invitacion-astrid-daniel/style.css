@@ -1555,3 +1555,22 @@ html, body { background:#101410; color:#eee9dc; }
 .invitation-header .eyebrow { color:#c5b681 !important; }
 .invitation-header .script-names { color:#e8dec6 !important; }
 .invitation-header .invitation-message { color:#dfd6c2 !important; }
+
+/* Entradas ascendentes escalonadas para fotos, secciones y acciones al recorrer la invitación. */
+.rise-on-scroll {
+  opacity: 0;
+  translate: 0 28px;
+  transition: opacity .7s ease, translate .78s cubic-bezier(.18,.72,.2,1);
+  transition-delay: var(--rise-delay, 0ms);
+}
+.rise-on-scroll.is-risen {
+  opacity: 1;
+  translate: 0 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rise-on-scroll, .rise-on-scroll.is-risen {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+}
