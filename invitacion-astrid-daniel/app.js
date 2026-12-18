@@ -9,6 +9,9 @@ const replayButton = document.getElementById("replay-invitation");
 const music = document.getElementById("background-music");
 const musicControl = document.getElementById("music-control");
 const musicLabel = document.getElementById("music-label");
+const storyDialog = document.getElementById("photo-story");
+const photoTrigger = document.getElementById("main-photo-trigger");
+const closeStory = document.getElementById("close-photo-story");
 const musicPath = "assets/thinking-out-loud.mp3";
 let hasOpened = false;
 let tapCount = 0;
@@ -103,8 +106,6 @@ async function openInvitation() {
   startMusic();
 
   await wait(680);
-  stage.classList.add("show-inscription");
-  inscription.setAttribute("aria-hidden", "false");
   note.textContent = "Astrid & Daniel · Sábado 20 de marzo de 2027";
   await wait(2350);
 
@@ -161,6 +162,43 @@ function returnToEnvelope() {
 
 seal.addEventListener("click", openInvitation);
 replayButton.addEventListener("click", returnToEnvelope);
+
+photoTrigger?.addEventListener("click", () => {
+  if (storyDialog && !storyDialog.open) storyDialog.showModal();
+});
+closeStory?.addEventListener("click", () => storyDialog?.close());
+storyDialog?.addEventListener("click", event => {
+  if (event.target === storyDialog) storyDialog.close();
+});
+
+const timeline = document.querySelector(".timeline");
+const timelineItems = [...document.querySelectorAll(".timeline li")];
+if (timeline && timelineItems.length && "IntersectionObserver" in window) {
+  const updateActiveTimeline = () => {
+    const visible = timelineItems.filter(item => item.classList.contains("is-in-view"));
+    const center = window.innerHeight * 0.48;
+    const active = visible.sort((a,b) =>
+      Math.abs(a.getBoundingClientRect().top + a.offsetHeight / 2 - center) -
+      Math.abs(b.getBoundingClientRect().top + b.offsetHeight / 2 - center)
+    )[0];
+    timelineItems.forEach(item => item.classList.toggle("is-current", item === active));
+    const rect = timeline.getBoundingClientRect();
+    const progress = Math.max(0,Math.min(1,(center-rect.top)/(rect.height-20)));
+    timeline.style.setProperty("--timeline-progress",(progress*100)+"%");
+  };
+  const timelineObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      entry.target.classList.toggle("is-in-view",entry.isIntersecting);
+      if (entry.isIntersecting) entry.target.classList.add("is-seen");
+    });
+    updateActiveTimeline();
+  },{threshold:.35,rootMargin:"-12% 0px -30% 0px"});
+  timelineItems.forEach(item => timelineObserver.observe(item));
+  window.addEventListener("scroll",updateActiveTimeline,{passive:true});
+  window.addEventListener("resize",updateActiveTimeline);
+} else {
+  timelineItems.forEach(item => item.classList.add("is-seen"));
+}
 
 const weddingDate = new Date("2027-03-20T17:00:00-06:00");
 const countdown = document.getElementById("countdown");

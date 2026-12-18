@@ -9,23 +9,22 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=botanical-rsvp-1">
-  <script src="app.js?v=progressive-seal-crack-1" defer></script>
+  <link rel="stylesheet" href="style.css?v=calla-veil-story-2">
+  <script src="app.js?v=calla-veil-story-2" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#invitacion">Saltar a los detalles de la invitación</a>
   <main>
     <section class="opening" id="inicio" aria-labelledby="opening-title">
       <div class="opening-backdrop" aria-hidden="true">
-        <div class="leaf leaf-one"></div>
-        <div class="leaf leaf-two"></div>
-        <div class="sun-disk"></div>
+        <img class="realistic-botanical-bg" src="assets/botanical-callalily-bg.png" alt="">
         <img class="botanical-garland opening-garland" src="assets/botanical-olive-garland.png" alt="" aria-hidden="true">
       </div>
       <button class="music-control" id="music-control" type="button" aria-label="La música comenzará al abrir el sobre" aria-pressed="false" hidden><span class="music-control-icon" aria-hidden="true">♫</span><span id="music-label">Pausar música</span></button>
       <div class="opening-copy">
-        <p class="eyebrow">Una celebración para compartir</p>
-        <h1 id="opening-title">¡Nos casamos!</h1>
+        <p class="eyebrow">Nos casamos</p>
+        <h1 id="opening-title">Astrid <i>&amp;</i> Daniel</h1>
+        <p class="opening-date">Sábado · 20 de marzo · 2027</p>
         <p class="opening-instruction">Toca el sello tres veces para abrir la invitación</p>
       </div>
 
@@ -117,15 +116,32 @@
       <section class="photo-showcase detail-card unfold-card" aria-labelledby="photo-showcase-title">
         <p class="eyebrow">Un recuerdo para compartir</p>
         <h2 id="photo-showcase-title">Nuestra fotografía</h2>
-        <div class="photo-frame photo-gallery-frame" data-photo-slot>
-          <div class="photo-placeholder" aria-hidden="true">
+        <button class="photo-frame photo-gallery-frame photo-open" id="main-photo-trigger" type="button" data-photo-slot aria-label="Abrir el mensaje especial de Astrid y Daniel" aria-haspopup="dialog" aria-controls="photo-story">
+          <span class="photo-placeholder" aria-hidden="true">
             <span class="placeholder-sun"></span><span class="placeholder-arch"></span>
             <span class="placeholder-copy">Aquí irá su fotografía</span>
-          </div>
-          <img class="replaceable-photo" data-photo="assets/foto-pareja.jpg" alt="Fotografía de Astrid y Daniel" hidden>
+          </span>
+          <img class="replaceable-photo" data-photo="assets/foto-pareja.jpg" alt="Fotografía principal de Astrid y Daniel" hidden>
           <span class="photo-frame-caption">Astrid <i>&amp;</i> Daniel</span>
+          <span class="photo-open-hint">Toca la foto para ver su mensaje</span>
+        </button>
+        <p class="photo-gallery-note">Un recuerdo para compartir contigo.</p>
+      </section>
+      <dialog class="story-dialog" id="photo-story" aria-labelledby="story-title">
+        <button class="story-close" id="close-photo-story" type="button" aria-label="Cerrar mensaje">×</button>
+        <p class="eyebrow">Un recuerdo para siempre</p>
+        <div class="photo-frame story-photo-frame" data-photo-slot>
+          <span class="photo-placeholder" aria-hidden="true">
+            <span class="placeholder-sun"></span><span class="placeholder-arch"></span>
+            <span class="placeholder-copy">Aquí irá otra fotografía</span>
+          </span>
+          <img class="replaceable-photo" data-photo="assets/foto-mensaje.jpg" alt="Otra fotografía de Astrid y Daniel" hidden>
+          <span class="photo-frame-caption">Un momento nuestro</span>
         </div>
-        <p class="photo-gallery-note">Pronto compartiremos una imagen muy especial de este día.</p>
+        <h2 id="story-title">Nuestra historia</h2>
+        <p class="story-message">Los momentos más hermosos se vuelven aún más especiales cuando podemos compartirlos con las personas que queremos. Gracias por ser parte de este día y de nuestra historia.</p>
+        <p class="story-signoff">Con cariño,<br><span>Astrid &amp; Daniel</span></p>
+      </dialog>
       </section>
 
       <div class="countdown unfold-card" aria-live="polite">
@@ -151,10 +167,10 @@
         <p class="eyebrow">Así viviremos el día</p>
         <h2 id="timeline-title">Itinerario</h2>
         <ol class="timeline">
-          <li><span class="timeline-dot" aria-hidden="true"></span><details class="event-detail"><summary><h3>Ceremonia religiosa</h3><time>5:00 pm</time></summary><p>Nos reuniremos para acompañar a Astrid y Daniel en su ceremonia y celebrar su unión en un momento íntimo y lleno de significado.</p></details></li>
-          <li><span class="timeline-dot" aria-hidden="true"></span><details class="event-detail"><summary><h3>Cóctel de bienvenida</h3><time>6:00 pm</time></summary><p>Al terminar la ceremonia, habrá bebidas y bocadillos para convivir, saludar a los novios y compartir las primeras fotografías del día.</p></details></li>
-          <li><span class="timeline-dot" aria-hidden="true"></span><details class="event-detail"><summary><h3>Cena</h3><time>7:00 pm</time></summary><p>Será un momento para sentarnos a la mesa, brindar y disfrutar juntos. Los detalles del menú se agregarán cuando estén confirmados.</p></details></li>
-          <li><span class="timeline-dot" aria-hidden="true"></span><details class="event-detail"><summary><h3>Fin del evento</h3><time>1:00 am</time></summary><p>Nos despediremos agradeciendo su compañía y por formar parte de un día que recordaremos con mucho cariño.</p></details></li>
+          <li><span class="timeline-icon" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M6 31h24M9 31V15l9-7 9 7v16M18 8V3m-3 3h6M14 31V21h8v10"/></svg></span><details class="event-detail"><summary><h3>Ceremonia religiosa</h3><time>5:00 pm</time></summary><p>Nos reuniremos para acompañar a Astrid y Daniel en su ceremonia y celebrar su unión en un momento íntimo y lleno de significado.</p></details></li>
+          <li><span class="timeline-icon" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M7 7h22L18 20 7 7ZM18 20v11m-5 0h10M8 7l3 22M28 7l-3 22"/></svg></span><details class="event-detail"><summary><h3>Cóctel de bienvenida</h3><time>6:00 pm</time></summary><p>Al terminar la ceremonia, habrá bebidas y bocadillos para convivir, saludar a los novios y compartir las primeras fotografías del día.</p></details></li>
+          <li><span class="timeline-icon" aria-hidden="true"><svg viewBox="0 0 36 36"><circle cx="19" cy="19" r="8"/><path d="M5 7v10m4-10v10M7 17v14m22-24v22m0-22c-4 3-5 7-5 11h5"/></svg></span><details class="event-detail"><summary><h3>Cena</h3><time>7:00 pm</time></summary><p>Será un momento para sentarnos a la mesa, brindar y disfrutar juntos. Los detalles del menú se agregarán cuando estén confirmados.</p></details></li>
+          <li><span class="timeline-icon" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M18 5v8m0 10v8M5 18h8m10 0h8M9 9l6 6m6 6 6 6m0-18-6 6m-6 6-6 6"/><circle cx="18" cy="18" r="3"/></svg></span><details class="event-detail"><summary><h3>Fin del evento</h3><time>1:00 am</time></summary><p>Nos despediremos agradeciendo su compañía y por formar parte de un día que recordaremos con mucho cariño.</p></details></li>
         </ol>
       </section>
 

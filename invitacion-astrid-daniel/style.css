@@ -738,3 +738,244 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--rose); outline-
 @media(prefers-reduced-motion:reduce) {
   .rsvp-button { transition:none; }
 }
+
+
+/* Portada botánica de estilo editorial, inspirada en la referencia floral. */
+.opening {
+  min-height:100svh;
+  padding:calc(38px + env(safe-area-inset-top)) 18px calc(38px + env(safe-area-inset-bottom));
+  color:#f7f3e9;
+  background:#182116;
+}
+.opening:before {
+  z-index:0;
+  opacity:1;
+  background:linear-gradient(180deg,#10180f84 0%,#1821162b 24%,#111a12a8 100%);
+}
+.opening-backdrop { z-index:-1; }
+.realistic-botanical-bg {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 48%;
+  filter:saturate(.88) brightness(.82);
+}
+.opening-backdrop .leaf,.opening-backdrop .sun-disk,.opening-garland { display:none; }
+.opening-copy { z-index:2; margin:0 auto; text-shadow:0 2px 14px #091008a6; }
+.opening-copy .eyebrow { color:#e6d8b5; letter-spacing:.25em; }
+.opening h1 {
+  color:#fffaf0;
+  font-size:clamp(2.65rem,11vw,4.65rem);
+  line-height:.92;
+  text-shadow:0 3px 18px #0b110ac4;
+}
+.opening h1 i { color:#dfd1ad; font:italic .45em var(--serif); }
+.opening-date {
+  margin:11px 0 0;
+  color:#f3ead3;
+  font:italic 1.05rem var(--serif);
+  letter-spacing:.09em;
+  text-shadow:0 2px 12px #091008;
+}
+.opening-instruction {
+  margin:13px 0 0;
+  color:#f6f1e5;
+  font:italic 1rem/1.45 var(--serif);
+}
+.envelope-stage {
+  z-index:2;
+  width:min(74vw,320px);
+  height:min(48vw,200px);
+  min-height:170px;
+  margin:clamp(20px,4vh,34px) auto 12px;
+}
+.envelope {
+  transform:none;
+  filter:drop-shadow(0 18px 28px #050a05a1);
+}
+.envelope-back {
+  border:1px solid #d0c5a6;
+  background:
+    linear-gradient(145deg,#fffdf52b,#b3b89114),
+    url("assets/floral-envelope-lining.png") center / 156px 156px repeat;
+}
+.envelope-pocket {
+  background:linear-gradient(150deg,#fffdf7,#eee9dc);
+  border:1px solid #d8d0bd;
+}
+.envelope-front { background:linear-gradient(145deg,#fffdf6,#e8e1d3); }
+.envelope-flap {
+  background:linear-gradient(180deg,#fffdf8,#e5dece);
+  filter:drop-shadow(0 3px 5px #2c302252);
+}
+.envelope-stage:before,.envelope-stage:after { opacity:.22; mix-blend-mode:screen; }
+.wax-seal {
+  border-color:#b5a36b;
+  color:#f7f0dc;
+  background:radial-gradient(circle at 32% 26%,#9aa17c,#586d50 72%);
+  box-shadow:inset 0 0 0 3px #d7c99b91,0 5px 14px #19211672;
+}
+.seal-caption { color:#f2e7c9; }
+.seal-fracture g { stroke:#fff5dc; }
+.opening-note { z-index:2; color:#f3ead6; text-shadow:0 2px 10px #091008a6; }
+.opening.is-opening .opening-copy { opacity:1; transform:none; pointer-events:auto; }
+.opening.is-opening .opening-note { opacity:0; }
+
+/* Fotos con velo suave y ribete inspirado en encaje antiguo. */
+.photo-frame {
+  border:10px solid #faf6eb;
+  border-bottom-width:34px;
+  outline:1px dotted #b4a47e;
+  outline-offset:4px;
+  box-shadow:0 16px 42px #17201444,0 0 0 1px #fff8e8,inset 0 0 0 1px #d8c9a7;
+}
+.photo-frame:after {
+  content:"";
+  position:absolute;
+  z-index:3;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(180deg,#fffdf84d 0%,#fff9e40c 34%,transparent 62%,#26301e24 100%);
+  box-shadow:inset 0 0 0 1px #fffdf19c,inset 0 0 28px #f5ecd16e;
+  mix-blend-mode:screen;
+}
+.photo-frame.has-photo .replaceable-photo { filter:saturate(.86) contrast(.96) brightness(1.04); }
+.photo-frame-caption { z-index:5; color:#5d5a50; }
+.photo-open {
+  display:block;
+  appearance:none;
+  padding:0;
+  color:inherit;
+  font:inherit;
+  text-align:initial;
+  cursor:pointer;
+}
+.photo-open:focus-visible { outline:3px solid #879586; outline-offset:9px; }
+.photo-open-hint {
+  position:absolute;
+  z-index:5;
+  left:50%;
+  bottom:6px;
+  transform:translateX(-50%);
+  width:max-content;
+  max-width:calc(100% - 18px);
+  padding:6px 10px;
+  border:1px solid #fffaf0a8;
+  border-radius:999px;
+  color:#fffdf4;
+  background:#3641349c;
+  font:italic .76rem var(--serif);
+  text-align:center;
+  text-shadow:0 1px 4px #1c221a;
+}
+.story-dialog {
+  position:fixed;
+  inset:0;
+  width:min(92vw,490px);
+  max-width:none;
+  max-height:min(88svh,860px);
+  margin:auto;
+  padding:30px clamp(20px,6vw,34px) 26px;
+  overflow:auto;
+  border:1px solid #bcae88;
+  border-radius:4px;
+  color:#4b4a41;
+  background:
+    radial-gradient(ellipse at 5% 0%,#e9eddf 0,transparent 28%),
+    radial-gradient(ellipse at 100% 100%,#eee3d3 0,transparent 30%),
+    #fffdf7;
+  box-shadow:0 24px 80px #060a0680;
+  text-align:center;
+}
+.story-dialog[open] { animation:story-reveal .42s cubic-bezier(.2,.75,.2,1) both; }
+.story-dialog::backdrop { background:#10190fc7; backdrop-filter:blur(5px); }
+@keyframes story-reveal {
+  from { opacity:0; transform:translateY(14px) scale(.97); }
+  to { opacity:1; transform:translateY(0) scale(1); }
+}
+.story-close {
+  position:absolute;
+  top:10px;
+  right:11px;
+  z-index:5;
+  width:40px;
+  height:40px;
+  border:1px solid #d6ceb7;
+  border-radius:50%;
+  color:#596850;
+  background:#fffdf2e8;
+  font:1.5rem/1 var(--serif);
+  cursor:pointer;
+}
+.story-photo-frame {
+  width:min(58vw,235px);
+  margin:14px auto 25px;
+  transform:none;
+  border-bottom-width:26px;
+}
+.story-dialog h2 { margin:0 0 9px; color:#4d6249; font:400 2.4rem/1 var(--script); }
+.story-message { margin:12px auto; max-width:380px; color:#6c685d; font:italic 1.12rem/1.55 var(--serif); }
+.story-signoff { margin:18px 0 0; color:#85806f; font:italic .95rem var(--serif); }
+.story-signoff span { color:#566a50; font:2rem var(--script); }
+
+/* Los iconos del itinerario crecen conforme la persona recorre cada momento. */
+.timeline { --timeline-progress:0%; }
+.timeline:before {
+  left:15px;
+  top:17px;
+  bottom:17px;
+  width:2px;
+  background:linear-gradient(to bottom,#9b9c7d var(--timeline-progress),#ded8c8 var(--timeline-progress));
+}
+.timeline li { gap:14px; align-items:flex-start; }
+.timeline-icon {
+  position:relative;
+  z-index:1;
+  display:grid;
+  flex:0 0 32px;
+  width:32px;
+  height:32px;
+  place-items:center;
+  margin-top:0;
+  border:1px solid #c7b991;
+  border-radius:50%;
+  color:#64745b;
+  background:#fffdf6;
+  box-shadow:0 2px 7px #454b3814;
+  transform:scale(.92);
+  transition:transform .42s cubic-bezier(.2,.8,.2,1),background .3s,color .3s,box-shadow .3s;
+}
+.timeline-icon svg {
+  width:17px;
+  height:17px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.55;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.timeline li.is-seen .timeline-icon {
+  transform:scale(1.13);
+  color:#fffdf4;
+  background:#78866b;
+  box-shadow:0 4px 13px #39473235;
+}
+.timeline li.is-current .timeline-icon {
+  transform:scale(1.32);
+  color:#fffaf0;
+  background:#627653;
+  box-shadow:0 0 0 5px #e4e9da,0 7px 18px #39473245;
+}
+@media(max-width:480px) {
+  .opening { padding-left:14px; padding-right:14px; }
+  .envelope-stage { width:min(78vw,320px); }
+  .photo-frame { border-width:8px; border-bottom-width:29px; }
+  .story-photo-frame { border-bottom-width:24px; }
+  .timeline:before { left:14px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .story-dialog[open] { animation:none; }
+  .timeline-icon { transition:none; }
+}
