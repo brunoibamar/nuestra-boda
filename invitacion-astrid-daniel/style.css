@@ -650,3 +650,5 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--rose); outline-
   filter:drop-shadow(0 0 1.1px #59382f);
 }
 .seal-initials, .seal-caption { position:relative; z-index:3; }
+
+.seal-tap-1 .seal-fracture .crack-first { opacity:1; }
