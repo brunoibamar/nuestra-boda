@@ -553,3 +553,48 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--rose); outline-
 .envelope-stage.show-inscription .envelope-back {
   box-shadow:inset 0 0 0 7px #fffdf1, inset 0 0 0 9px #c8bb91;
 }
+
+
+/* Grietas progresivas: el sello se marca, se ramifica y se rompe. */
+.seal-crack {
+  position:absolute; z-index:9; left:50%; top:39%;
+  width:18px; height:38px; pointer-events:none; opacity:0;
+  background:linear-gradient(90deg,#713b35 0 24%,#fff0d0 28% 61%,#713b35 66%);
+  filter:drop-shadow(0 0 1px #442520);
+  clip-path:polygon(42% 0,62% 0,53% 22%,86% 29%,59% 40%,78% 57%,51% 54%,40% 100%,25% 100%,34% 61%,8% 52%,39% 42%,21% 25%,48% 31%);
+  transform:translate(-50%,-50%) scale(.18);
+  transition:opacity .18s ease,transform .28s cubic-bezier(.2,.8,.2,1);
+}
+.seal-crack-one { width:16px; height:36px; }
+.seal-crack-two { width:28px; height:18px; left:53%; top:41%; transform:translate(-50%,-50%) rotate(58deg) scale(.18); }
+.seal-crack-three { width:21px; height:15px; left:45%; top:34%; transform:translate(-50%,-50%) rotate(-38deg) scale(.18); }
+.seal-crack-four { width:20px; height:16px; left:56%; top:48%; transform:translate(-50%,-50%) rotate(-24deg) scale(.18); }
+.seal-tap-1 .seal-crack-one {
+  opacity:.86; transform:translate(-50%,-50%) scale(.58);
+}
+.seal-tap-2 .seal-crack-one {
+  opacity:1; transform:translate(-50%,-50%) scale(1);
+}
+.seal-tap-2 .seal-crack-two,
+.seal-tap-2 .seal-crack-three,
+.seal-tap-2 .seal-crack-four { opacity:.94; transform:translate(-50%,-50%) rotate(58deg) scale(1); }
+.seal-tap-2 .seal-crack-three { transform:translate(-50%,-50%) rotate(-38deg) scale(1); }
+.seal-tap-2 .seal-crack-four { transform:translate(-50%,-50%) rotate(-24deg) scale(1); }
+.envelope-stage.is-opening .wax-seal {
+  animation:seal-break .62s cubic-bezier(.2,.75,.25,1) forwards;
+}
+.envelope-stage.is-opening .seal-crack {
+  opacity:1; transition-duration:.16s; transform:translate(-50%,-50%) scale(1.16);
+}
+.envelope-stage.is-opening .seal-crack-two { transform:translate(-50%,-50%) rotate(58deg) scale(1.16); }
+.envelope-stage.is-opening .seal-crack-three { transform:translate(-50%,-50%) rotate(-38deg) scale(1.16); transition-delay:.03s; }
+.envelope-stage.is-opening .seal-crack-four { transform:translate(-50%,-50%) rotate(-24deg) scale(1.16); transition-delay:.06s; }
+@keyframes seal-break {
+  0%,18% { transform:translate(-50%,-50%) scale(1) rotate(0); opacity:1; }
+  38% { transform:translate(-50%,-50%) scale(1.08) rotate(-5deg); opacity:1; }
+  63% { transform:translate(-50%,-50%) scale(.92) rotate(8deg); opacity:.95; }
+  100% { transform:translate(-50%,-50%) scale(.04) rotate(38deg); opacity:0; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .envelope-stage.is-opening .wax-seal { animation-duration:.01ms; }
+}
