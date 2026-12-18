@@ -9,22 +9,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=petal-open-03">
-  <script src="app.js?v=petal-open-03" defer></script>
+  <link rel="stylesheet" href="style.css?v=inside-letter-04b">
+  <script src="app.js?v=inside-letter-04" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#invitacion">Saltar a los detalles de la invitación</a>
   <main>
-    <section class="opening" id="inicio" aria-labelledby="opening-title">
+    <section class="opening" id="inicio" aria-label="Abrir la invitación">
       <div class="opening-backdrop" aria-hidden="true">
         <img class="realistic-botanical-bg" src="assets/botanical-callalily-bg.png" alt="">
         <img class="botanical-garland opening-garland" src="assets/botanical-olive-garland.png" alt="" aria-hidden="true">
       </div>
       <button class="music-control" id="music-control" type="button" aria-label="La música comenzará al abrir el sobre" aria-pressed="false" hidden><span class="music-control-icon" aria-hidden="true">♫</span><span id="music-label">Pausar música</span></button>
       <div class="opening-copy">
-        <p class="eyebrow">Nos casamos</p>
-        <h1 id="opening-title">Astrid <i>&amp;</i> Daniel</h1>
-        <p class="opening-date">Sábado · 20 de marzo · 2027</p>
         <p class="opening-instruction">Toca el sello tres veces para abrir la invitación</p>
       </div>
 
@@ -42,9 +39,9 @@
           </div>
           <div class="envelope-lace" aria-hidden="true"></div>
           <div class="envelope-inscription" id="envelope-inscription" aria-hidden="true">
-            <span class="inscription-kicker">Con alegría te invitamos</span>
+            <span class="inscription-kicker">Nos casamos</span>
             <span class="inscription-names">Astrid <i>&amp;</i> Daniel</span>
-            <span class="inscription-date">Sábado · 20 de marzo · 2027</span>
+            <span class="inscription-date">Sábado · 20 de marzo · 2027 · 5:00 pm</span>
             <span class="inscription-flower" aria-hidden="true">✿</span>
           </div>
           
@@ -81,7 +78,6 @@
             </g>
           </svg>
             <span class="seal-initials">A<span>&amp;</span>D</span>
-            <span class="seal-caption">20 · III · 27</span>
           </button>
         </div>
       </div>
@@ -132,25 +128,7 @@
           <span class="photo-frame-caption">Astrid <i>&amp;</i> Daniel</span>
           <span class="photo-open-hint">Toca la foto para ver su mensaje</span>
         </button>
-        <div class="photo-mini-gallery" aria-label="Más fotografías de Astrid y Daniel">
-          <figure class="photo-frame photo-mini-frame" data-photo-slot>
-            <span class="photo-placeholder" aria-hidden="true">
-              <span class="placeholder-sun"></span><span class="placeholder-arch"></span>
-              <span class="placeholder-copy">Aquí irá otra fotografía</span>
-            </span>
-            <img class="replaceable-photo" data-photo="assets/foto-pareja-2.jpg" alt="Segunda fotografía de Astrid y Daniel" hidden>
-            <figcaption class="photo-frame-caption">Astrid <i>&amp;</i> Daniel · 02</figcaption>
-          </figure>
-          <figure class="photo-frame photo-mini-frame" data-photo-slot>
-            <span class="photo-placeholder" aria-hidden="true">
-              <span class="placeholder-sun"></span><span class="placeholder-arch"></span>
-              <span class="placeholder-copy">Aquí irá otra fotografía</span>
-            </span>
-            <img class="replaceable-photo" data-photo="assets/foto-pareja-3.jpg" alt="Tercera fotografía de Astrid y Daniel" hidden>
-            <figcaption class="photo-frame-caption">Astrid <i>&amp;</i> Daniel · 03</figcaption>
-          </figure>
-        </div>
-        <p class="photo-gallery-note">Tres momentos, una historia que sigue creciendo.</p>
+        <p class="photo-gallery-note">Un recuerdo para compartir contigo.</p>
       </section>
       <dialog class="story-dialog" id="photo-story" aria-labelledby="story-title">
         <button class="story-close" id="close-photo-story" type="button" aria-label="Cerrar mensaje">×</button>
@@ -169,7 +147,7 @@
       </dialog>
 
       <div class="countdown unfold-card" aria-live="polite">
-        <span class="eyebrow">Falta</span>
+        <span class="eyebrow">Faltan</span>
         <strong id="countdown">—</strong>
         <span>para celebrar juntos</span>
       </div>
@@ -181,6 +159,14 @@
           <img src="assets/botanical-olive-garland.png" alt="">
           <span class="venue-caption">Un jardín para celebrar</span>
         </div>
+        <figure class="photo-frame distributed-photo-frame venue-photo-frame" data-photo-slot>
+          <span class="photo-placeholder" aria-hidden="true">
+            <span class="placeholder-sun"></span><span class="placeholder-arch"></span>
+            <span class="placeholder-copy">Aquí irá otra fotografía</span>
+          </span>
+          <img class="replaceable-photo" data-photo="assets/foto-pareja-2.jpg" alt="Otra fotografía de Astrid y Daniel en el jardín" hidden>
+          <figcaption class="photo-frame-caption">Un momento juntos</figcaption>
+        </figure>
         <h2 id="venue-title">Jardín Los Tabachines</h2>
         <p>Del Ejido 49, Acapantzingo<br>Cuernavaca, Morelos</p>
         <p class="event-label">Ceremonia y recepción</p>
@@ -247,6 +233,14 @@
         <p class="rsvp-note">Gracias por ayudarnos a preparar cada detalle.</p>
       </section>
       <section class="closing-card unfold-card">
+        <figure class="photo-frame distributed-photo-frame closing-photo-frame" data-photo-slot>
+          <span class="photo-placeholder" aria-hidden="true">
+            <span class="placeholder-sun"></span><span class="placeholder-arch"></span>
+            <span class="placeholder-copy">Aquí irá una última fotografía</span>
+          </span>
+          <img class="replaceable-photo" data-photo="assets/foto-pareja-3.jpg" alt="Una última fotografía de Astrid y Daniel" hidden>
+          <figcaption class="photo-frame-caption">Con cariño</figcaption>
+        </figure>
         <span class="closing-flower" aria-hidden="true">✿</span>
         <p>Gracias por acompañarnos</p>
         <p class="script-signoff">Astrid <span>&amp;</span> Daniel</p>

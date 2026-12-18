@@ -1355,3 +1355,203 @@ html, body { background:#101410; color:#eee9dc; }
 .envelope-stage.is-opening .envelope-flap {
   transform:rotateX(180deg) translateY(-24%);
 }
+
+
+/* Todo el papel usa el nuevo khaki arrugado; RSVP conserva su tarjeta oscura. */
+:root { --paper:#d0c39e; }
+.invitation {
+  background:
+    linear-gradient(180deg,rgba(14,18,15,.88),rgba(14,18,15,.91)),
+    url("assets/botanical-callalily-bg.png") center top / cover fixed;
+}
+.invitation .date-ribbon,
+.invitation .detail-card:not(.rsvp-card),
+.invitation .closing-card,
+.invitation .countdown {
+  color:#383629;
+  border-color:#a89a72;
+  background-color:#cfc29c;
+  background-image:
+    linear-gradient(145deg,rgba(244,237,214,.68),rgba(174,159,119,.26)),
+    url("assets/crumpled-khaki-paper.png");
+  background-position:center,center;
+  background-size:cover,430px 430px;
+  box-shadow:0 9px 24px rgba(0,0,0,.28),inset 0 0 0 4px rgba(255,252,231,.24);
+}
+.invitation .date-ribbon {
+  border:1px solid #9c8e65;
+}
+.invitation .date-number,
+.invitation .script-names,
+.invitation .detail-card h2,
+.invitation .closing-card,
+.invitation .closing-card p,
+.invitation .countdown strong {
+  color:#403d2d;
+}
+.invitation .invitation-message,
+.invitation .detail-card p,
+.invitation .closing-card p,
+.invitation .countdown {
+  color:#514e3f;
+}
+.invitation .eyebrow,
+.invitation .detail-card .eyebrow {
+  color:#716744;
+}
+.invitation .date-rule { background:#95845d; }
+.invitation .timeline-card,
+.invitation .attire-group {
+  background-image:
+    linear-gradient(145deg,rgba(244,237,214,.68),rgba(174,159,119,.26)),
+    url("assets/crumpled-khaki-paper.png");
+  background-position:center,center;
+  background-size:cover,430px 430px;
+}
+.invitation .timeline-card h2,
+.invitation .timeline-card p,
+.invitation .timeline-card .eyebrow,
+.invitation .timeline-card .event-detail h3,
+.invitation .timeline-card .event-detail time { color:#514c3b; }
+.invitation .attire-group {
+  color:#403d31;
+  border-color:rgba(106,93,60,.35);
+  box-shadow:0 4px 15px rgba(40,35,20,.15),inset 0 0 0 3px rgba(255,252,231,.18);
+}
+.invitation .attire-group h3 { color:#4e543f; }
+.invitation .attire-group p { color:#595544; }
+.invitation .attire-group .eyebrow { color:#776c49; }
+.invitation .photo-showcase {
+  background-image:
+    linear-gradient(145deg,rgba(244,237,214,.68),rgba(174,159,119,.26)),
+    url("assets/crumpled-khaki-paper.png") !important;
+  background-color:#cfc29c;
+}
+.invitation .photo-showcase h2 { color:#494633; }
+.invitation .photo-showcase .photo-gallery-note { color:#5b5645 !important; }
+.invitation .photo-showcase .photo-frame,
+.invitation .distributed-photo-frame {
+  border-color:#b7aa87;
+  border-bottom-color:#b7aa87;
+  background:linear-gradient(145deg,#b4ab90,#8f8974);
+  box-shadow:0 12px 28px rgba(0,0,0,.25),inset 0 0 0 2px rgba(255,250,231,.56);
+}
+.photo-showcase .photo-frame:before,
+.distributed-photo-frame:before {
+  border-color:rgba(247,241,222,.96);
+}
+.venue-photo-frame {
+  width:min(62vw,245px);
+  margin:22px auto 26px;
+  transform:rotate(1deg);
+}
+.closing-photo-frame {
+  width:min(47vw,190px);
+  margin:0 auto 24px;
+  transform:rotate(-1.4deg);
+}
+.distributed-photo-frame .photo-placeholder {
+  background:linear-gradient(160deg,#777963,#918769 55%,#555b48);
+}
+.distributed-photo-frame .photo-placeholder:before {
+  background:radial-gradient(ellipse at 20% 100%,#555c45 0 13%,transparent 14%),
+             radial-gradient(ellipse at 77% 100%,#626347 0 19%,transparent 20%),
+             linear-gradient(170deg,transparent 0 50%,#6e7051 51%);
+}
+.distributed-photo-frame .placeholder-copy { color:#eee5ca; }
+.invitation .countdown {
+  width:max-content;
+  max-width:100%;
+  margin:22px auto;
+  padding:12px 18px;
+  border:1px solid #a89a72;
+  font:italic 1rem var(--serif);
+}
+.invitation .countdown .eyebrow { color:#776c49; }
+.invitation .countdown strong { color:#494633; }
+
+/* La hoja con nombres y fecha sale desde el centro del sobre. */
+.opening-copy {
+  width:min(100%,430px);
+  min-height:2.3em;
+}
+.opening-instruction {
+  margin:0;
+  color:#e8dfcc;
+  font:italic 1rem/1.45 var(--serif);
+  letter-spacing:.025em;
+}
+.envelope-inscription {
+  z-index:8;
+  left:8%;
+  right:8%;
+  top:-21%;
+  height:123%;
+  gap:10px;
+  padding:clamp(16px,4vw,24px) 12px;
+  color:#3b392d;
+  border:1px solid #a99a71;
+  background-color:#d6caab;
+  background-image:
+    linear-gradient(145deg,rgba(247,241,222,.58),rgba(174,158,115,.18)),
+    url("assets/crumpled-khaki-paper.png"),
+    url("assets/floral-envelope-lining.png");
+  background-position:center,center,center;
+  background-size:cover,360px 360px,180px 180px;
+  box-shadow:0 13px 25px rgba(0,0,0,.42),inset 0 0 0 5px rgba(255,252,233,.35);
+  opacity:0;
+  transform:translateY(20%) scale(.86);
+  transition:opacity .45s ease,transform 1s cubic-bezier(.18,.76,.18,1);
+}
+.envelope-stage.show-inscription .envelope-inscription {
+  opacity:1;
+  transform:translateY(0) scale(1);
+}
+.envelope-stage.show-inscription .letter-peek { opacity:0; }
+.inscription-kicker {
+  color:#6c6548;
+  font:600 .66rem var(--sans);
+  letter-spacing:.21em;
+  text-transform:uppercase;
+}
+.inscription-names {
+  color:#403e30;
+  font:400 clamp(2.4rem,9vw,3.4rem)/.9 var(--script);
+  text-align:center;
+}
+.inscription-names i { color:#9b8756; }
+.inscription-date {
+  max-width:100%;
+  color:#514d3c;
+  font:500 clamp(.62rem,2.4vw,.78rem)/1.4 var(--serif);
+  letter-spacing:.08em;
+  text-align:center;
+  text-transform:uppercase;
+}
+.inscription-flower { color:#7c805d; }
+.envelope-stage.show-inscription .wax-seal { opacity:0; pointer-events:none; }
+.story-dialog {
+  color:#403d31;
+  background-image:
+    linear-gradient(145deg,rgba(244,237,214,.7),rgba(174,159,119,.24)),
+    url("assets/crumpled-khaki-paper.png");
+  background-color:#cfc29c;
+  background-size:cover,430px 430px;
+}
+.story-dialog .eyebrow,.story-dialog h2 { color:#514c3b; }
+.story-dialog .story-message,.story-dialog .story-signoff { color:#585442; }
+.story-dialog .story-signoff span { color:#5e6249; }
+.story-dialog .story-close { color:#454331; background:#ded2b4; }
+@media (max-width:420px) {
+  .envelope-inscription { left:6%; right:6%; }
+  .inscription-date { letter-spacing:.04em; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .envelope-inscription { transition:none !important; }
+}
+
+
+/* Mantener en marfil la bienvenida sobre el fondo oscuro; la fecha va en la hoja. */
+.invitation-header .eyebrow { color:#c5b681 !important; }
+.invitation-header .script-names { color:#e8dec6 !important; }
+.invitation-header .invitation-message { color:#dfd6c2 !important; }

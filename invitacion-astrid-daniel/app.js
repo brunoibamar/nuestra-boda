@@ -105,9 +105,11 @@ async function openInvitation() {
   stage.classList.add("is-opening");
   startMusic();
 
-  await wait(680);
-  note.textContent = "Astrid & Daniel · Sábado 20 de marzo de 2027";
-  await wait(2350);
+  await wait(820);
+  stage.classList.add("show-inscription");
+  inscription.setAttribute("aria-hidden", "false");
+  note.textContent = "La invitación se abre…";
+  await wait(2500);
 
   revealPhoto();
   opening.classList.add("is-names-leaving");
