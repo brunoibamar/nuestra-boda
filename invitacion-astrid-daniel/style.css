@@ -641,3 +641,12 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--rose); outline-
 .seal-tap-2 .seal-fracture .crack-first { opacity:1; }
 .seal-tap-2 .seal-fracture .crack-second { opacity:.94; }
 .envelope-stage.is-opening .seal-fracture .crack-third { opacity:1; }
+
+
+/* El trazo se ancla a la cara del sello, no al sobre. */
+.seal-fracture { z-index:4; }
+.seal-fracture g {
+  stroke-width:1.65;
+  filter:drop-shadow(0 0 1.1px #59382f);
+}
+.seal-initials, .seal-caption { position:relative; z-index:3; }
