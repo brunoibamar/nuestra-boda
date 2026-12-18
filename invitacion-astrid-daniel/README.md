@@ -1,18 +1,18 @@
 # Invitación web · Astrid & Daniel
 
-Versión móvil inspirada en el diseño compartido en Canva. Esta página vive en su propia carpeta del repositorio.
+Versión móvil inspirada en la invitación de Canva, con identidad de jardín en verde, caqui y marfil.
 
 ## Apertura
 
-Tocar el sello o el botón abre el sobre. La foto aparece durante tres segundos y después el contenido se desenrolla como una hoja larga, con las secciones entrando en orden. El botón «Volver al sobre» permite repetir la animación.
+Toca el sello tres veces. Vibra en Android cuando el dispositivo lo permite y muestra pequeñas grietas; al tercer toque se rompe y abre el sobre. Después aparece la foto de la pareja durante tres segundos y la invitación se desenrolla. «Volver al sobre» reinicia la experiencia.
 
-## Música sin video ni letra
+## Música
 
-La versión de Canva enlaza un video de YouTube que puede mostrar anuncios y subtítulos. Esta página usa un reproductor local con control flotante para pausar y continuar. Para activarlo sin anuncios, agrega un archivo de audio autorizado en esta ruta:
+El control flotante aparece al abrir el sobre y permite pausar o continuar. El reproductor es local, sin video ni letra. El archivo se espera en:
 
-assets/thinking-out-loud.mp3
+assets/thinking-out-loud.flac
 
-La canción comienza al tocar el sello. No se inserta video ni letra.
+Si el archivo aún no está presente, el control indicará que falta agregarlo. La versión anterior del Canva usaba un video de YouTube que podía mostrar anuncios.
 
 ## Fotografías
 
@@ -20,12 +20,10 @@ La foto de pareja de la apertura se sustituye al agregar:
 
 assets/foto-pareja.jpg
 
-El espacio temporal aparece hasta que se agregue esa imagen.
-
 ## Vestimenta
 
-La guía está separada en «Para ellas» y «Para ellos» y enlaza al tablero de Pinterest compartido. Para ellas sugiere vestidos pastel o floreados; recomienda evitar blanco, rojo y mezclilla, y de preferencia elegir otro color en vez de negro. Para ellos permite cualquier color y muestra ideas de camisas y trajes.
+Las sugerencias se dividen entre mujeres y hombres y enlazan al tablero de Pinterest. Para mujeres, se destacan verde salvia, oliva, caqui, beige, azul claro, lavanda y rosa suave; no se permiten blanco, rojo ni mezclilla. Se recomienda evitar negro, con menos restricción. Para hombres, cualquier color está permitido.
 
 ## Contenido
 
-Los nombres, fecha, lugar, itinerario, código de vestimenta y ubicación de Maps se editan en index.html. Las animaciones, la música y la cuenta regresiva se editan en app.js y style.css.
+Nombres, fecha, lugar, itinerario, vestimenta y Maps están en index.html. Animaciones, audio y cuenta regresiva están en app.js y style.css.

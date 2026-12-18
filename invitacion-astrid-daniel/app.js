@@ -1,7 +1,6 @@
 const opening = document.getElementById("inicio");
 const stage = document.getElementById("envelope-stage");
 const seal = document.getElementById("wax-seal");
-const openButton = document.getElementById("open-button");
 const note = document.getElementById("opening-note");
 const photoInterlude = document.getElementById("photo-interlude");
 const invitation = document.getElementById("invitacion");
@@ -9,8 +8,9 @@ const replayButton = document.getElementById("replay-invitation");
 const music = document.getElementById("background-music");
 const musicControl = document.getElementById("music-control");
 const musicLabel = document.getElementById("music-label");
-const musicPath = "assets/thinking-out-loud.mp3";
+const musicPath = "assets/thinking-out-loud.flac";
 let hasOpened = false;
+let tapCount = 0;
 let musicUnavailableState = false;
 
 const wait = ms => new Promise(resolve => window.setTimeout(resolve, ms));
@@ -87,7 +87,16 @@ async function openInvitation() {
   if (hasOpened) return;
   hasOpened = true;
   seal.disabled = true;
-  openButton.disabled = true;
+  tapCount += 1;
+  if (navigator.vibrate) navigator.vibrate(tapCount >= 3 ? [45, 25, 65] : 45);
+  stage.classList.remove("seal-tap-1", "seal-tap-2");
+  if (tapCount < 3) {
+    stage.classList.add("seal-tap-" + tapCount);
+    note.textContent = tapCount === 1 ? "El sello cede… tócalo otra vez" : "Un último toque para abrir";
+    return;
+  }
+  hasOpened = true;
+  seal.disabled = true;
   note.textContent = "El sello se abre y nuestra historia comienza…";
   opening.classList.add("is-opening");
   stage.classList.add("is-opening");
@@ -134,14 +143,14 @@ function returnToEnvelope() {
   opening.classList.remove("is-hidden", "is-opening");
   stage.classList.remove("is-opening");
   seal.disabled = false;
-  openButton.disabled = false;
-  note.textContent = "Un día especial merece abrirse despacio";
+  stage.classList.remove("seal-tap-1", "seal-tap-2");
+  tapCount = 0;
+  note.textContent = "Toca el sello tres veces para abrir la invitación";
   hasOpened = false;
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 seal.addEventListener("click", openInvitation);
-openButton.addEventListener("click", openInvitation);
 replayButton.addEventListener("click", returnToEnvelope);
 
 const weddingDate = new Date("2027-03-20T17:00:00-06:00");
