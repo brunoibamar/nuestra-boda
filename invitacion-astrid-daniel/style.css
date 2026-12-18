@@ -598,3 +598,33 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--rose); outline-
 @media (prefers-reduced-motion:reduce) {
   .envelope-stage.is-opening .wax-seal { animation-duration:.01ms; }
 }
+
+
+/* Fisuras finas de vidrio que aumentan con cada toque. */
+.seal-fracture {
+  position:absolute; z-index:8; inset:0; width:100%; height:100%;
+  overflow:visible; opacity:0; pointer-events:none;
+  transition:opacity .16s ease;
+}
+.seal-fracture g {
+  fill:none; stroke:#f6e8cb; stroke-width:1.25; stroke-linecap:round;
+  stroke-linejoin:round; vector-effect:non-scaling-stroke;
+  filter:drop-shadow(0 0 .8px #60403a);
+  transition:opacity .18s ease,stroke-width .2s ease;
+}
+.seal-fracture .crack-first { opacity:0; }
+.seal-fracture .crack-second,
+.seal-fracture .crack-third { opacity:0; }
+.seal-tap-1 .seal-fracture,
+.seal-tap-2 .seal-fracture { opacity:1; }
+.seal-tap-1 .seal-fracture .crack-first { opacity:.88; }
+.seal-tap-2 .seal-fracture .crack-first { opacity:1; stroke-width:1.45; }
+.seal-tap-2 .seal-fracture .crack-second { opacity:.94; }
+.envelope-stage.is-opening .seal-fracture { opacity:1; }
+.envelope-stage.is-opening .seal-fracture .crack-first,
+.envelope-stage.is-opening .seal-fracture .crack-second,
+.envelope-stage.is-opening .seal-fracture .crack-third { opacity:1; }
+.envelope-stage.is-opening .seal-fracture g { stroke-width:1.5; }
+@media (prefers-reduced-motion:reduce) {
+  .seal-fracture, .seal-fracture g { transition:none; }
+}
