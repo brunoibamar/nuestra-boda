@@ -1028,7 +1028,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--rose); outline-
     url("assets/khaki-paper-texture.png") center / 300px auto repeat;
   box-shadow: 0 4px 12px rgba(74,65,47,.08), inset 0 0 0 3px rgba(255,255,255,.3);
   text-align: center;
-  opacity: 0;
+  opacity: 1;
   transform: translateY(18px);
   transition: opacity .55s ease, transform .6s cubic-bezier(.2,.72,.18,1), box-shadow .35s ease;
 }
