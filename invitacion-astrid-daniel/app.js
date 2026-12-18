@@ -11,6 +11,7 @@ const musicControl = document.getElementById("music-control");
 const musicLabel = document.getElementById("music-label");
 const musicPath = "assets/thinking-out-loud.mp3";
 let hasOpened = false;
+let musicUnavailableState = false;
 
 const wait = ms => new Promise(resolve => window.setTimeout(resolve, ms));
 
@@ -28,6 +29,7 @@ function prepareReplaceablePhotos() {
 }
 
 function setMusicState(playing) {
+  if (musicUnavailableState) return;
   musicControl.classList.toggle("is-playing", playing);
   musicControl.setAttribute("aria-pressed", String(playing));
   musicLabel.textContent = playing ? "Pausar música" : "Continuar música";
@@ -35,6 +37,7 @@ function setMusicState(playing) {
 }
 
 function musicUnavailable() {
+  musicUnavailableState = true;
   musicControl.disabled = true;
   musicControl.classList.remove("is-playing");
   musicLabel.textContent = "Agrega el MP3 para escuchar";
@@ -42,7 +45,9 @@ function musicUnavailable() {
 }
 
 async function startMusic() {
+  musicUnavailableState = false;
   musicControl.hidden = false;
+  musicLabel.textContent = "Cargando música…";
   if (!music.getAttribute("src")) music.src = musicPath;
   try {
     await music.play();
@@ -55,7 +60,7 @@ async function startMusic() {
 
 music.addEventListener("play", () => setMusicState(true));
 music.addEventListener("pause", () => {
-  if (music.getAttribute("src")) setMusicState(false);
+  if (!musicUnavailableState && music.getAttribute("src")) setMusicState(false);
 });
 music.addEventListener("error", musicUnavailable);
 
@@ -115,6 +120,7 @@ function returnToEnvelope() {
     music.currentTime = 0;
   }
   musicControl.hidden = true;
+  musicUnavailableState = false;
   musicControl.disabled = false;
   musicControl.classList.remove("is-playing");
   musicLabel.textContent = "Pausar música";

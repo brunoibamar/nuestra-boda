@@ -246,3 +246,8 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--rose); outline-
   .invitation.is-unfolding { animation-duration: .01ms; }
 }
 .letter-peek-ornament { margin-top: 16%; color: #b5937d; font: 1.1rem var(--serif); opacity: .64; }
+
+/* Keep each itinerary title and time readable on narrow Android screens. */
+.timeline li > div { display:flex; align-items:baseline; justify-content:space-between; gap:10px; width:100%; }
+.timeline h3 { display:block; flex:1 1 auto; min-width:0; }
+.timeline time { float:none; flex:0 0 auto; white-space:nowrap; }
