@@ -40,8 +40,8 @@ function musicUnavailable() {
   musicUnavailableState = true;
   musicControl.disabled = true;
   musicControl.classList.remove("is-playing");
-  musicLabel.textContent = "Agrega el MP3 para escuchar";
-  musicControl.setAttribute("aria-label", "Agrega el archivo MP3 para escuchar la canción sin anuncios");
+  musicLabel.textContent = "Agrega el FLAC para escuchar";
+  musicControl.setAttribute("aria-label", "Agrega el archivo FLAC para escuchar la canción sin anuncios");
 }
 
 async function startMusic() {
@@ -85,8 +85,6 @@ function revealPhoto() {
 
 async function openInvitation() {
   if (hasOpened) return;
-  hasOpened = true;
-  seal.disabled = true;
   tapCount += 1;
   if (navigator.vibrate) navigator.vibrate(tapCount >= 3 ? [45, 25, 65] : 45);
   stage.classList.remove("seal-tap-1", "seal-tap-2");
@@ -95,6 +93,7 @@ async function openInvitation() {
     note.textContent = tapCount === 1 ? "El sello cede… tócalo otra vez" : "Un último toque para abrir";
     return;
   }
+
   hasOpened = true;
   seal.disabled = true;
   note.textContent = "El sello se abre y nuestra historia comienza…";
