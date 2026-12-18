@@ -15,7 +15,10 @@ function prepareReplaceablePhotos() {
   document.querySelectorAll("[data-photo-slot]").forEach(slot => {
     const image = slot.querySelector("[data-photo]");
     if (!image) return;
-    image.addEventListener("load", () => slot.classList.add("has-photo"), { once: true });
+    image.addEventListener("load", () => {
+      image.hidden = false;
+      slot.classList.add("has-photo");
+    }, { once: true });
     image.addEventListener("error", () => image.remove(), { once: true });
     image.src = image.dataset.photo;
   });
