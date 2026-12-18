@@ -3,10 +3,13 @@ const stage = document.getElementById("envelope-stage");
 const seal = document.getElementById("wax-seal");
 const openButton = document.getElementById("open-button");
 const note = document.getElementById("opening-note");
-const cue = document.getElementById("scroll-cue");
 const photoInterlude = document.getElementById("photo-interlude");
 const invitation = document.getElementById("invitacion");
-const songPlayer = document.getElementById("song-player");
+const replayButton = document.getElementById("replay-invitation");
+const music = document.getElementById("background-music");
+const musicControl = document.getElementById("music-control");
+const musicLabel = document.getElementById("music-label");
+const musicPath = "assets/thinking-out-loud.mp3";
 let hasOpened = false;
 
 const wait = ms => new Promise(resolve => window.setTimeout(resolve, ms));
@@ -24,9 +27,51 @@ function prepareReplaceablePhotos() {
   });
 }
 
-function playInvitationSong() {
-  songPlayer.src = "https://www.youtube-nocookie.com/embed/qepZ2A0SJ64?autoplay=1&controls=1&playsinline=1&rel=0";
+function setMusicState(playing) {
+  musicControl.classList.toggle("is-playing", playing);
+  musicControl.setAttribute("aria-pressed", String(playing));
+  musicLabel.textContent = playing ? "Pausar música" : "Continuar música";
+  musicControl.setAttribute("aria-label", playing ? "Pausar música" : "Continuar música");
 }
+
+function musicUnavailable() {
+  musicControl.disabled = true;
+  musicControl.classList.remove("is-playing");
+  musicLabel.textContent = "Agrega el MP3 para escuchar";
+  musicControl.setAttribute("aria-label", "Agrega el archivo MP3 para escuchar la canción sin anuncios");
+}
+
+async function startMusic() {
+  musicControl.hidden = false;
+  if (!music.getAttribute("src")) music.src = musicPath;
+  try {
+    await music.play();
+    musicControl.disabled = false;
+    setMusicState(true);
+  } catch {
+    musicUnavailable();
+  }
+}
+
+music.addEventListener("play", () => setMusicState(true));
+music.addEventListener("pause", () => {
+  if (music.getAttribute("src")) setMusicState(false);
+});
+music.addEventListener("error", musicUnavailable);
+
+musicControl.addEventListener("click", async () => {
+  if (music.paused) {
+    try {
+      await music.play();
+      musicControl.disabled = false;
+      setMusicState(true);
+    } catch {
+      musicUnavailable();
+    }
+  } else {
+    music.pause();
+  }
+});
 
 function revealPhoto() {
   photoInterlude.hidden = false;
@@ -40,32 +85,57 @@ async function openInvitation() {
   openButton.disabled = true;
   note.textContent = "El sello se abre y nuestra historia comienza…";
   stage.classList.add("is-opening");
-  playInvitationSong();
+  startMusic();
 
   await wait(1120);
   revealPhoto();
-
-  // La foto queda en pantalla tres segundos antes del despliegue de los detalles.
   await wait(3000);
+
   photoInterlude.classList.add("is-leaving");
   await wait(650);
   photoInterlude.hidden = true;
   photoInterlude.classList.remove("is-visible", "is-leaving");
 
-  opening.classList.add("is-complete");
+  opening.classList.add("is-hidden");
   invitation.hidden = false;
   invitation.setAttribute("aria-hidden", "false");
   requestAnimationFrame(() => {
     invitation.classList.add("is-unfolding");
-    const cards = invitation.querySelectorAll(".unfold-card");
-    cards.forEach((card, index) => card.style.setProperty("--unfold-delay", (index * 145) + "ms"));
-    cue.hidden = false;
-    note.textContent = "La invitación está abierta. Desliza para ver todos los detalles.";
+    invitation.querySelectorAll(".unfold-card").forEach((card, index) => {
+      card.style.setProperty("--unfold-delay", (index * 135) + "ms");
+    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   });
+}
+
+function returnToEnvelope() {
+  if (music.getAttribute("src")) {
+    music.pause();
+    music.currentTime = 0;
+  }
+  musicControl.hidden = true;
+  musicControl.disabled = false;
+  musicControl.classList.remove("is-playing");
+  musicLabel.textContent = "Pausar música";
+  musicControl.setAttribute("aria-pressed", "false");
+  musicControl.setAttribute("aria-label", "La música comenzará al abrir el sobre");
+  invitation.classList.remove("is-unfolding");
+  invitation.hidden = true;
+  invitation.setAttribute("aria-hidden", "true");
+  photoInterlude.hidden = true;
+  photoInterlude.classList.remove("is-visible", "is-leaving");
+  opening.classList.remove("is-hidden");
+  stage.classList.remove("is-opening");
+  seal.disabled = false;
+  openButton.disabled = false;
+  note.textContent = "Un día especial merece abrirse despacio";
+  hasOpened = false;
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 seal.addEventListener("click", openInvitation);
 openButton.addEventListener("click", openInvitation);
+replayButton.addEventListener("click", returnToEnvelope);
 
 const weddingDate = new Date("2027-03-20T17:00:00-06:00");
 const countdown = document.getElementById("countdown");

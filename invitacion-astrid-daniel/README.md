@@ -1,24 +1,31 @@
 # Invitación web · Astrid & Daniel
 
-Versión web para celular basada en el diseño de la invitación de Canva. La invitación existente del repositorio se conserva sin cambios; esta versión vive en su propia carpeta.
+Versión móvil inspirada en el diseño compartido en Canva. Esta página vive en su propia carpeta del repositorio.
 
-## Experiencia de apertura
+## Apertura
 
-Al tocar el sello o el botón, el sello se rompe con una animación breve y se abre la solapa del sobre. La foto de la pareja aparece durante tres segundos y luego los detalles se despliegan en tarjetas de papel con una animación escalonada. La canción original del Canva se carga después del toque para que los navegadores móviles permitan reproducirla.
+Tocar el sello o el botón abre el sobre. La foto aparece durante tres segundos y después el contenido se desenrolla como una hoja larga, con las secciones entrando en orden. El botón «Volver al sobre» permite repetir la animación.
 
-## Cambiar las fotografías
+## Música sin video ni letra
 
-Cuando estén listas, agrega los archivos a esta carpeta:
+La versión de Canva enlaza un video de YouTube que puede mostrar anuncios y subtítulos. Esta página usa un reproductor local con control flotante para pausar y continuar. Para activarlo sin anuncios, agrega un archivo de audio autorizado en esta ruta:
 
-- assets/foto-pareja.jpg — fotografía que aparece durante la apertura.
-- assets/foto-portada.jpg — fotografía de portada para futuras variantes del diseño.
+assets/thinking-out-loud.mp3
 
-La foto de pareja se carga automáticamente si existe el primer archivo; mientras tanto se muestra una ilustración temporal. Para cambiar el formato, actualiza la ruta en el atributo data-photo de index.html.
+La canción comienza al tocar el sello. No se inserta video ni letra.
 
-## Contenido editable
+## Fotografías
 
-Los nombres, la fecha, el lugar, la dirección, el itinerario, el código de vestimenta y el enlace de Maps están en index.html. El identificador del video de Ed Sheeran está en app.js y conserva el video enlazado en el Canva.
+La foto de pareja de la apertura se sustituye al agregar:
 
-## Publicación
+assets/foto-pareja.jpg
 
-La página estática se publica en la carpeta invitacion-astrid-daniel del repositorio. No requiere instalación ni compilación.
+El espacio temporal aparece hasta que se agregue esa imagen.
+
+## Vestimenta
+
+La guía está separada en «Para ellas» y «Para ellos» y enlaza al tablero de Pinterest compartido. Para ellas sugiere vestidos pastel o floreados; recomienda evitar blanco, rojo y mezclilla, y de preferencia elegir otro color en vez de negro. Para ellos permite cualquier color y muestra ideas de camisas y trajes.
+
+## Contenido
+
+Los nombres, fecha, lugar, itinerario, código de vestimenta y ubicación de Maps se editan en index.html. Las animaciones, la música y la cuenta regresiva se editan en app.js y style.css.

@@ -21,10 +21,11 @@
         <div class="leaf leaf-two"></div>
         <div class="sun-disk"></div>
       </div>
+      <button class="music-control" id="music-control" type="button" aria-label="La música comenzará al abrir el sobre" aria-pressed="false" hidden><span class="music-control-icon" aria-hidden="true">♫</span><span id="music-label">Pausar música</span></button>
       <div class="opening-copy">
         <p class="eyebrow">Una celebración para compartir</p>
         <h1 id="opening-title">¡Nos casamos!</h1>
-        <p class="opening-instruction">Toca el sello para abrir nuestra invitación</p>
+        <p class="opening-instruction">Toca el sello para descubrir la invitación</p>
       </div>
 
       <div class="envelope-stage" id="envelope-stage">
@@ -51,8 +52,7 @@
         Abrir invitación <span aria-hidden="true">✦</span>
       </button>
       <p class="opening-note" id="opening-note" aria-live="polite">Un día especial merece abrirse despacio</p>
-      <a class="scroll-cue" href="#invitacion" id="scroll-cue" hidden>Ver invitación <span aria-hidden="true">↓</span></a>
-    </section>
+</section>
 
     <section class="photo-interlude" id="photo-interlude" aria-label="Fotografía de Astrid y Daniel" hidden>
       <div class="photo-frame" data-photo-slot>
@@ -112,22 +112,32 @@
 
       <section class="detail-card attire-card unfold-card" aria-labelledby="attire-title">
         <p class="eyebrow">Código de vestimenta</p>
-        <h2 id="attire-title">Tonos pastel</h2>
-        <p>Nos encantará verte en tonos pastel para crear juntos un ambiente armonioso y especial.</p>
-        <p class="attire-note">Por favor, evita mezclilla y los colores blanco, negro y rojo.</p>
-        <div class="palette" aria-label="Paleta sugerida: rosa, lavanda, verde salvia y azul claro">
-          <span style="--swatch:#e8c8cb"></span><span style="--swatch:#d9cfe4"></span><span style="--swatch:#c6d1c0"></span><span style="--swatch:#c8d5e5"></span>
+        <h2 id="attire-title">Elige tu estilo</h2>
+        <p class="attire-intro">Tomamos como inspiración los diseños del tablero de Pinterest.</p>
+        <div class="attire-grid">
+          <article class="attire-group attire-women">
+            <div class="attire-illustration dress-illustration" aria-hidden="true"><span></span></div>
+            <p class="eyebrow">Para ellas</p>
+            <h3>Vestidos con color</h3>
+            <p>Vestidos midi o largos, lisos o floreados. En el tablero hay ideas en rosa, lavanda, azul claro, verde salvia y tonos cálidos.</p>
+            <div class="palette" aria-label="Ideas de color: rosa, lavanda, verde salvia, azul claro y amarillo suave">
+              <span style="--swatch:#e8c8cb"></span><span style="--swatch:#d9cfe4"></span><span style="--swatch:#c6d1c0"></span><span style="--swatch:#c8d5e5"></span><span style="--swatch:#e9d7a9"></span>
+            </div>
+            <p class="attire-note"><strong>Evitar:</strong> blanco, rojo y mezclilla. El negro es menos estricto; sugerimos elegir otro color si es posible.</p>
+            <a class="text-link pinterest-link" href="https://mx.pinterest.com/aisepema9/c%C3%B3digo-de-vestimenta/" target="_blank" rel="noopener">Ver ideas para ellas en Pinterest <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="attire-group attire-men">
+            <div class="attire-illustration shirt-illustration" aria-hidden="true"><span></span></div>
+            <p class="eyebrow">Para ellos</p>
+            <h3>Color a elección</h3>
+            <p>Todos los colores son bienvenidos. En el tablero aparecen camisas y trajes en pastel, beige, azul, verde y rosa, con pantalón de vestir o lino.</p>
+            <div class="palette" aria-label="Ejemplos del tablero: beige, azul, verde, rosa y lavanda">
+              <span style="--swatch:#ded2bb"></span><span style="--swatch:#c8d5e5"></span><span style="--swatch:#c6d1c0"></span><span style="--swatch:#e8c8cb"></span><span style="--swatch:#d9cfe4"></span>
+            </div>
+            <p class="attire-note">Pueden elegir el diseño que más les guste. Una camisa, saco ligero o traje son buenas opciones.</p>
+            <a class="text-link pinterest-link" href="https://mx.pinterest.com/aisepema9/c%C3%B3digo-de-vestimenta/" target="_blank" rel="noopener">Ver ideas para ellos en Pinterest <span aria-hidden="true">↗</span></a>
+          </article>
         </div>
-      </section>
-
-      <section class="detail-card song-card unfold-card" aria-labelledby="song-title">
-        <p class="eyebrow">Nuestra canción</p>
-        <h2 id="song-title">Thinking Out Loud</h2>
-        <p>Ed Sheeran</p>
-        <div class="video-frame">
-          <iframe id="song-player" title="Ed Sheeran — Thinking Out Loud, video con letra" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-        </div>
-        <p class="song-note">La música comienza cuando abres la invitación. Puedes pausarla desde el reproductor.</p>
       </section>
 
       <section class="closing-card unfold-card">
@@ -135,10 +145,12 @@
         <p>Gracias por acompañarnos</p>
         <p class="script-signoff">Astrid <span>&amp;</span> Daniel</p>
         <p class="closing-date">20 · MARZO · 2027</p>
+        <button class="replay-button" id="replay-invitation" type="button">Volver al sobre <span aria-hidden="true">↺</span></button>
       </section>
       <div class="paper-edge paper-edge-bottom" aria-hidden="true"></div>
     </section>
   </main>
+  <audio id="background-music" preload="none"></audio>
   <footer class="site-footer">Hecho con cariño para celebrar a Astrid y Daniel</footer>
 </body>
 </html>
