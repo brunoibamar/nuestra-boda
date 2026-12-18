@@ -215,15 +215,34 @@ if (timeline && timelineItems.length && "IntersectionObserver" in window) {
 
 const weddingDate = new Date("2027-03-20T17:00:00-06:00");
 const countdown = document.getElementById("countdown");
+const countdownZone = "America/Mexico_City";
+const targetCalendarDay = Date.UTC(2027, 2, 20);
+
+function calendarDayInMexico(date) {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: countdownZone, year: "numeric", month: "2-digit", day: "2-digit"
+  }).formatToParts(date);
+  const value = Object.fromEntries(parts.map(part => [part.type, part.value]));
+  return Date.UTC(Number(value.year), Number(value.month) - 1, Number(value.day));
+}
+
 function updateCountdown() {
-  const remaining = weddingDate.getTime() - Date.now();
-  if (remaining <= 0) {
-    countdown.textContent = "¡Hoy es el gran día!";
+  const now = new Date();
+  const today = calendarDayInMexico(now);
+  if (today >= targetCalendarDay) {
+    countdown.textContent = today === targetCalendarDay
+      ? "¡Hoy es el gran día!"
+      : "¡Gracias por celebrar con nosotros!";
     return;
   }
-  const days = Math.floor(remaining / 86400000);
+  const days = Math.round((targetCalendarDay - today) / 86400000);
   countdown.textContent = days + (days === 1 ? " día" : " días");
 }
+
 updateCountdown();
 window.setInterval(updateCountdown, 60000);
+window.addEventListener("focus", updateCountdown);
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) updateCountdown();
+});
 prepareReplaceablePhotos();

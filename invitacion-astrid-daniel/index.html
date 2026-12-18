@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f2eee8">
+  <meta name="theme-color" content="#171b17">
   <meta name="description" content="Astrid y Daniel te invitan a celebrar su boda el 20 de marzo de 2027.">
   <title>Astrid & Daniel · Nuestra boda</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=e3e8d04">
-  <script src="app.js?v=e3e8d04" defer></script>
+  <link rel="stylesheet" href="style.css?v=petal-gallery-01">
+  <script src="app.js?v=petal-gallery-01" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#invitacion">Saltar a los detalles de la invitación</a>
@@ -34,6 +34,12 @@
           <div class="letter-peek"><span class="letter-peek-ornament" aria-hidden="true">✿</span></div>         <div class="envelope-pocket"></div>
           <div class="envelope-front"></div>
           <div class="envelope-flap"></div>
+          <div class="envelope-petals" aria-hidden="true">
+            <span class="envelope-petal petal-top"></span>
+            <span class="envelope-petal petal-right"></span>
+            <span class="envelope-petal petal-bottom"></span>
+            <span class="envelope-petal petal-left"></span>
+          </div>
           <div class="envelope-inscription" id="envelope-inscription" aria-hidden="true">
             <span class="inscription-kicker">Con alegría te invitamos</span>
             <span class="inscription-names">Astrid <i>&amp;</i> Daniel</span>
@@ -125,7 +131,25 @@
           <span class="photo-frame-caption">Astrid <i>&amp;</i> Daniel</span>
           <span class="photo-open-hint">Toca la foto para ver su mensaje</span>
         </button>
-        <p class="photo-gallery-note">Un recuerdo para compartir contigo.</p>
+        <div class="photo-mini-gallery" aria-label="Más fotografías de Astrid y Daniel">
+          <figure class="photo-frame photo-mini-frame" data-photo-slot>
+            <span class="photo-placeholder" aria-hidden="true">
+              <span class="placeholder-sun"></span><span class="placeholder-arch"></span>
+              <span class="placeholder-copy">Aquí irá otra fotografía</span>
+            </span>
+            <img class="replaceable-photo" data-photo="assets/foto-pareja-2.jpg" alt="Segunda fotografía de Astrid y Daniel" hidden>
+            <figcaption class="photo-frame-caption">Astrid <i>&amp;</i> Daniel · 02</figcaption>
+          </figure>
+          <figure class="photo-frame photo-mini-frame" data-photo-slot>
+            <span class="photo-placeholder" aria-hidden="true">
+              <span class="placeholder-sun"></span><span class="placeholder-arch"></span>
+              <span class="placeholder-copy">Aquí irá otra fotografía</span>
+            </span>
+            <img class="replaceable-photo" data-photo="assets/foto-pareja-3.jpg" alt="Tercera fotografía de Astrid y Daniel" hidden>
+            <figcaption class="photo-frame-caption">Astrid <i>&amp;</i> Daniel · 03</figcaption>
+          </figure>
+        </div>
+        <p class="photo-gallery-note">Tres momentos, una historia que sigue creciendo.</p>
       </section>
       <dialog class="story-dialog" id="photo-story" aria-labelledby="story-title">
         <button class="story-close" id="close-photo-story" type="button" aria-label="Cerrar mensaje">×</button>
