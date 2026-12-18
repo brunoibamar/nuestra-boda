@@ -84,6 +84,7 @@ async function openInvitation() {
   seal.disabled = true;
   openButton.disabled = true;
   note.textContent = "El sello se abre y nuestra historia comienza…";
+  opening.classList.add("is-opening");
   stage.classList.add("is-opening");
   startMusic();
 
@@ -124,7 +125,7 @@ function returnToEnvelope() {
   invitation.setAttribute("aria-hidden", "true");
   photoInterlude.hidden = true;
   photoInterlude.classList.remove("is-visible", "is-leaving");
-  opening.classList.remove("is-hidden");
+  opening.classList.remove("is-hidden", "is-opening");
   stage.classList.remove("is-opening");
   seal.disabled = false;
   openButton.disabled = false;

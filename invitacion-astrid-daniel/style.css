@@ -245,3 +245,4 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--rose); outline-
   .music-control.is-playing .music-control-icon { animation: none; }
   .invitation.is-unfolding { animation-duration: .01ms; }
 }
+.letter-peek-ornament { margin-top: 16%; color: #b5937d; font: 1.1rem var(--serif); opacity: .64; }
