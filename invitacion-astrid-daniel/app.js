@@ -9,7 +9,7 @@ const replayButton = document.getElementById("replay-invitation");
 const music = document.getElementById("background-music");
 const musicControl = document.getElementById("music-control");
 const musicLabel = document.getElementById("music-label");
-const musicPath = "assets/thinking-out-loud.flac";
+const musicPath = "assets/thinking-out-loud.mp3";
 let hasOpened = false;
 let tapCount = 0;
 let musicUnavailableState = false;
@@ -41,8 +41,8 @@ function musicUnavailable() {
   musicUnavailableState = true;
   musicControl.disabled = true;
   musicControl.classList.remove("is-playing");
-  musicLabel.textContent = "Agrega el FLAC para escuchar";
-  musicControl.setAttribute("aria-label", "Agrega el archivo FLAC para escuchar la canción sin anuncios");
+  musicLabel.textContent = "Canción no disponible";
+  musicControl.setAttribute("aria-label", "Agrega el archivo de música para escuchar la canción sin anuncios");
 }
 
 async function startMusic() {
