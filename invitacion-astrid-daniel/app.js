@@ -170,6 +170,31 @@ storyDialog?.addEventListener("click", event => {
   if (event.target === storyDialog) storyDialog.close();
 });
 
+// Las fotos, encabezados, iconos y acciones aparecen desde abajo al entrar en pantalla.
+const risingSelector = ".photo-frame, .venue-visual, .detail-card > h2, .date-ribbon, .timeline li, .attire-group, .pinterest-button, .rsvp-button, .closing-card > p, .closing-card .closing-flower";
+const risingElements = [...document.querySelectorAll(risingSelector)];
+const revealDelays = new Map();
+risingElements.forEach(element => {
+  element.classList.add("rise-on-scroll");
+  const group = element.parentElement;
+  const position = revealDelays.get(group) || 0;
+  element.style.setProperty("--rise-delay", Math.min(position, 4) * 85 + "ms");
+  revealDelays.set(group, position + 1);
+});
+if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const risingObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-risen");
+        risingObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -5% 0px" });
+  risingElements.forEach(element => risingObserver.observe(element));
+} else {
+  risingElements.forEach(element => element.classList.add("is-risen"));
+}
+
 const timeline = document.querySelector(".timeline");
 // Cada sección aparece suavemente cuando entra en pantalla al desplazarse.
 const unfoldCards = [...document.querySelectorAll(".unfold-card")];
