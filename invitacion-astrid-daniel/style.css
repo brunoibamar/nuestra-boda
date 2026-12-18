@@ -442,3 +442,20 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--rose); outline-
 .pin-copy small { color:#77786d; font:italic .8rem var(--serif); }
 .pin-arrow { color:#788768; }
 .site-footer { color:#68745f; background:#eeeadd; }
+
+
+/* Tres toques: el sello vibra y se agrieta antes de romperse. */
+.seal-crack { opacity:0; transition:opacity .18s ease,transform .25s ease; }
+.seal-crack-one { width:20px; height:2px; left:52%; top:39%; transform:rotate(38deg) scaleX(0); transform-origin:left center; }
+.seal-crack-two { width:18px; height:2px; left:44%; top:48%; transform:rotate(-42deg) scaleX(0); transform-origin:left center; }
+.seal-tap-1 .wax-seal { animation:seal-tremble .24s ease-in-out; }
+.seal-tap-1 .seal-crack-one { opacity:.85; transform:rotate(38deg) scaleX(1); }
+.seal-tap-2 .wax-seal { animation:seal-tremble .28s ease-in-out; filter:brightness(1.1); }
+.seal-tap-2 .seal-crack-one,
+.seal-tap-2 .seal-crack-two { opacity:1; transform:scaleX(1); }
+@keyframes seal-tremble {
+  0%,100% { translate:0 0; }
+  25% { translate:-3px 1px; }
+  50% { translate:3px -1px; }
+  75% { translate:-2px 0; }
+}
