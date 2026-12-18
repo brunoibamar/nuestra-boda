@@ -1315,3 +1315,43 @@ html, body { background:#101410; color:#eee9dc; }
   opacity:.35;
   transform:scale(1.035);
 }
+
+
+/* Pétalos curvos que se repliegan desde los cuatro bordes del sobre. */
+.petal-top {
+  clip-path:polygon(0 0,100% 0,94% 35%,78% 59%,50% 78%,22% 59%,6% 35%);
+}
+.petal-right {
+  clip-path:polygon(100% 0,100% 100%,64% 94%,42% 77%,22% 50%,42% 23%,64% 6%);
+}
+.petal-bottom {
+  clip-path:polygon(0 100%,100% 100%,94% 65%,78% 41%,50% 22%,22% 41%,6% 65%);
+}
+.petal-left {
+  clip-path:polygon(0 0,0 100%,36% 94%,58% 77%,78% 50%,58% 23%,36% 6%);
+}
+.envelope-stage.is-opening .petal-top {
+  transform:rotateX(-150deg) translateY(-27%);
+  opacity:0;
+}
+.envelope-stage.is-opening .petal-right {
+  transform:rotateY(148deg) translateX(27%);
+  opacity:0;
+}
+.envelope-stage.is-opening .petal-bottom {
+  transform:rotateX(148deg) translateY(27%);
+  opacity:0;
+}
+.envelope-stage.is-opening .petal-left {
+  transform:rotateY(-148deg) translateX(-27%);
+  opacity:0;
+}
+.envelope-stage.is-opening .envelope-flap,
+.envelope-stage.is-opening .envelope-front,
+.envelope-stage.is-opening .envelope-pocket {
+  opacity:0;
+  pointer-events:none;
+}
+.envelope-stage.is-opening .envelope-flap {
+  transform:rotateX(180deg) translateY(-24%);
+}
