@@ -1580,16 +1580,20 @@ html, body { background:#101410; color:#eee9dc; }
 /* Guirnalda floral fuera del área fotográfica, envolviendo el paspartú. */
 .photo-frame {
   overflow: visible;
+  isolation: isolate;
 }
 .photo-frame:after {
   inset: -22px;
-  z-index: 4;
-  background-image: url("assets/peony-tulip-watercolor-frame.png");
+  z-index: 12;
+  background-image: url("assets/peony-tulip-watercolor-frame-vivid.png");
   background-position: center;
   background-size: 100% 100%;
   background-repeat: no-repeat;
   opacity: 1;
   filter: none;
+}
+.photo-frame-caption {
+  z-index: 20;
 }
 @media (prefers-reduced-motion: reduce) {
   .rise-on-scroll, .rise-on-scroll.is-risen {
