@@ -914,6 +914,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--rose); outline-
   margin:14px auto 25px;
   transform:none;
   border-bottom-width:26px;
+  aspect-ratio:4 / 3;
 }
 .story-dialog h2 { margin:0 0 9px; color:#4d6249; font:400 2.4rem/1 var(--script); }
 .story-message { margin:12px auto; max-width:380px; color:#6c685d; font:italic 1.12rem/1.55 var(--serif); }
@@ -1450,6 +1451,12 @@ html, body { background:#101410; color:#eee9dc; }
   margin:0 auto 24px;
   transform:rotate(-1.4deg);
 }
+.memory-photo-frame {
+  width:min(58vw,235px);
+  margin:18px auto 24px;
+  transform:rotate(-1deg);
+}
+.story-photo-frame .replaceable-photo { object-fit:contain; background:#f6f0e5; }
 .distributed-photo-frame .photo-placeholder {
   background:linear-gradient(160deg,#777963,#918769 55%,#555b48);
 }

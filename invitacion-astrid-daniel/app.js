@@ -171,7 +171,7 @@ storyDialog?.addEventListener("click", event => {
 });
 
 // Las fotos, encabezados, iconos y acciones aparecen desde abajo al entrar en pantalla.
-const risingSelector = ".date-ribbon, .invitation-header > *, .photo-showcase > *, .countdown > *, .venue-card > *, .timeline-card > *, .timeline li, .attire-card > *, .attire-group, .pinterest-button, .gift-card > *, .rsvp-card > *, .closing-card > *";
+const risingSelector = ".date-ribbon, .invitation-header > *, .photo-showcase > *, .countdown > *, .venue-card > *, .timeline-card > *, .timeline li, .memory-card > *, .attire-card > *, .attire-group, .pinterest-button, .gift-card > *, .rsvp-card > *, .closing-card > *";
 const risingElements = [...document.querySelectorAll(risingSelector)];
 const revealDelays = new Map();
 risingElements.forEach(element => {
