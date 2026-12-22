@@ -1576,6 +1576,17 @@ html, body { background:#101410; color:#eee9dc; }
   translate: 0 0;
   filter: blur(0);
 }
+
+/* Peonías y tulipanes en acuarela: marco botánico ligero para cada foto. */
+.photo-frame:after {
+  background-image:
+    url("assets/peony-tulip-watercolor-frame.png"),
+    linear-gradient(180deg,#fffdf84d 0%,#fff9e40c 34%,transparent 62%,#26301e24 100%);
+  background-position:center,center;
+  background-size:100% 100%,100% 100%;
+  background-repeat:no-repeat;
+  opacity:.82;
+}
 @media (prefers-reduced-motion: reduce) {
   .rise-on-scroll, .rise-on-scroll.is-risen {
     opacity: 1;
