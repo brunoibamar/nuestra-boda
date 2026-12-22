@@ -1559,13 +1559,15 @@ html, body { background:#101410; color:#eee9dc; }
 /* Entradas ascendentes escalonadas para fotos, secciones y acciones al recorrer la invitación. */
 .rise-on-scroll {
   opacity: 0;
-  translate: 0 28px;
-  transition: opacity .7s ease, translate .78s cubic-bezier(.18,.72,.2,1);
+  translate: 0 46px;
+  filter: blur(2px);
+  transition: opacity .82s cubic-bezier(.18,.72,.2,1), translate .92s cubic-bezier(.18,.72,.2,1), filter .74s ease;
   transition-delay: var(--rise-delay, 0ms);
 }
 .rise-on-scroll.is-risen {
   opacity: 1;
   translate: 0 0;
+  filter: blur(0);
 }
 @media (prefers-reduced-motion: reduce) {
   .rise-on-scroll, .rise-on-scroll.is-risen {
