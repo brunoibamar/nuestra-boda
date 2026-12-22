@@ -1574,3 +1574,74 @@ html, body { background:#101410; color:#eee9dc; }
     transition: none;
   }
 }
+
+/* Primavera en verde jardín, caqui y marfil: conserva las flores y baja el negro. */
+:root {
+  --forest:#58694c;
+  --olive:#858b69;
+  --khaki:#c2b58e;
+  --sand:#e9e1cb;
+  --ivory:#fbf8ef;
+}
+html, body { background-color:#d8d2bc; }
+.opening {
+  background:
+    radial-gradient(ellipse at 50% 100%,rgba(236,229,204,.28),transparent 46%),
+    linear-gradient(145deg,#718064 0%,#536349 58%,#c7bd9b 100%);
+}
+.opening-instruction { color:#f5f0de; text-shadow:0 2px 12px #23301e99; }
+.opening-note { color:#f4efd9; text-shadow:0 2px 12px #25301eaa; }
+.invitation {
+  background:
+    radial-gradient(ellipse at 50% 0,rgba(207,198,158,.18),transparent 38%),
+    linear-gradient(180deg,rgba(85,98,69,.88),rgba(72,84,60,.91)),
+    url("assets/botanical-callalily-bg.png") center top / cover fixed;
+}
+.invitation-header .eyebrow { color:#d8cba2 !important; }
+.invitation-header .script-names { color:#f8f3e5 !important; }
+.invitation-header .invitation-message { color:#eee8d6 !important; }
+.gift-card {
+  color:#4b4a39;
+  border-color:#a99b70;
+  background-color:#d1c49e;
+  background-image:
+    linear-gradient(145deg,rgba(247,242,222,.72),rgba(177,163,120,.31)),
+    url("assets/crumpled-khaki-paper.png");
+  background-size:cover,420px 420px;
+}
+.gift-card h2 { color:#526248; }
+.gift-card > p:not(.eyebrow) { color:#5d5a48; }
+.gift-emblem {
+  display:grid;
+  width:42px;
+  height:42px;
+  margin:0 auto 12px;
+  place-items:center;
+  border:1px solid #9d9069;
+  border-radius:50%;
+  color:#63704f;
+  background:rgba(250,247,235,.62);
+  font:1.35rem var(--serif);
+}
+.gift-button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  margin:15px auto 0;
+  padding:12px 19px;
+  border:1px solid #748064;
+  border-radius:999px;
+  color:#fbf8ec;
+  background:linear-gradient(135deg,#697957,#4d614b);
+  box-shadow:0 6px 16px rgba(61,70,48,.19);
+  text-decoration:none;
+  font:600 .72rem var(--sans);
+  letter-spacing:.06em;
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.gift-button:hover { transform:translateY(-2px); box-shadow:0 9px 19px rgba(61,70,48,.24); }
+.gift-button span:last-child { font-size:1rem; }
+@media (max-width:420px) {
+  .gift-card { padding-left:20px; padding-right:20px; }
+}
