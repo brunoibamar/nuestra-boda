@@ -1582,7 +1582,7 @@ html, body { background:#101410; color:#eee9dc; }
   overflow: visible;
 }
 .photo-frame:after {
-  inset: -28px;
+  inset: -22px;
   z-index: 4;
   background-image: url("assets/peony-tulip-watercolor-frame.png");
   background-position: center;
