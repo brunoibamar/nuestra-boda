@@ -1591,6 +1591,8 @@ html, body { background:#101410; color:#eee9dc; }
   background-repeat: no-repeat;
   opacity: 1;
   filter: none;
+  mix-blend-mode: normal;
+  box-shadow: none;
 }
 .photo-frame-caption {
   z-index: 20;
