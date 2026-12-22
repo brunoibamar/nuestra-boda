@@ -1577,21 +1577,19 @@ html, body { background:#101410; color:#eee9dc; }
   filter: blur(0);
 }
 
-/* Flores pequeñas que sobresalen del paspartú sin tapar las fotografías. */
+/* Guirnalda floral en el contorno: centro transparente para no invadir la foto. */
 .photo-frame {
   overflow: visible;
 }
 .photo-frame:after {
   inset: -13px;
   z-index: 4;
-  background-image:
-    url("assets/peony-tulip-watercolor-frame.png"),
-    linear-gradient(180deg,#fffdf81f 0%,#fff9e408 34%,transparent 62%,#26301e12 100%);
-  background-position: center,center;
-  background-size: 100% 100%,calc(100% - 28px) calc(100% - 28px);
+  background-image: url("assets/peony-tulip-watercolor-frame.png");
+  background-position: center;
+  background-size: 100% 100%;
   background-repeat: no-repeat;
-  opacity: .98;
-  filter: saturate(1.2) contrast(1.08);
+  opacity: 1;
+  filter: saturate(1.28) contrast(1.1);
 }
 @media (prefers-reduced-motion: reduce) {
   .rise-on-scroll, .rise-on-scroll.is-risen {
