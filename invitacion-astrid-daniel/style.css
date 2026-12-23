@@ -1585,7 +1585,7 @@ html, body { background:#101410; color:#eee9dc; }
 .photo-frame:after {
   inset: -22px;
   z-index: 12;
-  background-image: url("assets/peony-tulip-frame-ivory-sage.png");
+  background-image: url("assets/peony-tulip-frame-compact.png");
   background-position: center;
   background-size: 100% 100%;
   background-repeat: no-repeat;
