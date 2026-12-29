@@ -273,3 +273,29 @@ document.addEventListener("visibilitychange", () => {
   if (!document.hidden) updateCountdown();
 });
 prepareReplaceablePhotos();
+
+
+// Transferencia: solo aparece cuando datos-transferencia.js está completo.
+(function prepareTransfer() {
+  const box = document.getElementById("transfer");
+  if (!box || typeof datosTransferencia === "undefined") return;
+  const { titular, banco } = datosTransferencia;
+  const clabe = String(datosTransferencia.clabe).replace(/\D/g, "");
+  if (!titular || !banco || clabe.length !== 18) return;
+  document.getElementById("transfer-titular").textContent = titular;
+  document.getElementById("transfer-banco").textContent = banco;
+  document.getElementById("transfer-clabe").textContent =
+    clabe.replace(/^(\d{3})(\d{3})(\d{11})(\d)$/, "$1 $2 $3 $4");
+  box.hidden = false;
+  const button = document.getElementById("transfer-copy");
+  button.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(clabe);
+      button.textContent = "CLABE copiada";
+    } catch {
+      window.getSelection().selectAllChildren(document.getElementById("transfer-clabe"));
+      button.textContent = "Mantén presionada la CLABE para copiarla";
+    }
+    window.setTimeout(() => { button.textContent = "Copiar CLABE"; }, 2500);
+  });
+})();

@@ -6,19 +6,26 @@
   <meta name="theme-color" content="#171b17">
   <meta name="description" content="Astrid y Daniel te invitan a celebrar su boda el 20 de marzo de 2027.">
   <title>Astrid & Daniel · Nuestra boda</title>
+  <meta name="robots" content="noindex">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Astrid &amp; Daniel · Nuestra boda">
+  <meta property="og:description" content="Sábado 20 de marzo de 2027 · 5:00 pm · Cuernavaca, Morelos">
+  <meta property="og:url" content="https://brunoibamar.github.io/nuestra-boda/invitacion-astrid-daniel/">
+  <meta property="og:image" content="https://brunoibamar.github.io/nuestra-boda/invitacion-astrid-daniel/assets/vista-previa.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=spring-frames-13">
-  <script src="app.js?v=spring-frames-13" defer></script>
+  <link rel="stylesheet" href="style.css?v=marcos-14">
+  <script src="datos-transferencia.js?v=marcos-14" defer></script>
+  <script src="app.js?v=marcos-14" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#invitacion">Saltar a los detalles de la invitación</a>
   <main>
     <section class="opening" id="inicio" aria-label="Abrir la invitación">
       <div class="opening-backdrop" aria-hidden="true">
-        <img class="realistic-botanical-bg" src="assets/botanical-callalily-bg.png" alt="">
-        <img class="botanical-garland opening-garland" src="assets/botanical-olive-garland.png" alt="" aria-hidden="true">
+        <img class="realistic-botanical-bg" src="assets/botanical-callalily-bg.webp" alt="">
+        <img class="botanical-garland opening-garland" src="assets/botanical-olive-garland.webp" alt="" aria-hidden="true">
       </div>
       <button class="music-control" id="music-control" type="button" aria-label="La música comenzará al abrir el sobre" aria-pressed="false" hidden><span class="music-control-icon" aria-hidden="true">♫</span><span id="music-label">Pausar música</span></button>
       <div class="opening-copy">
@@ -156,7 +163,7 @@
         <p class="eyebrow">El lugar</p>
         <div class="venue-visual" aria-hidden="true">
           <span class="venue-sun"></span><span class="venue-horizon"></span>
-          <img src="assets/botanical-olive-garland.png" alt="">
+          <img src="assets/botanical-olive-garland.webp" alt="">
           <span class="venue-caption">Un jardín para celebrar</span>
         </div>
         <figure class="photo-frame distributed-photo-frame venue-photo-frame" data-photo-slot>
@@ -244,6 +251,16 @@
         <a class="gift-button" href="https://mesaderegalos.liverpool.com.mx/milistaderegalos/60100651" target="_blank" rel="noopener noreferrer" aria-label="Abrir la mesa de regalos de Astrid y Daniel en Liverpool; se abre en otra pestaña">
           <span>Ver mesa de regalos</span><span aria-hidden="true">↗</span>
         </a>
+        <div class="transfer" id="transfer" hidden>
+          <h3>También por transferencia</h3>
+          <p>Si lo prefieren, pueden enviarnos su regalo a esta cuenta.</p>
+          <dl>
+            <div><dt>Titular</dt><dd id="transfer-titular"></dd></div>
+            <div><dt>Banco</dt><dd id="transfer-banco"></dd></div>
+            <div><dt>CLABE</dt><dd id="transfer-clabe"></dd></div>
+          </dl>
+          <button class="gift-button transfer-copy" id="transfer-copy" type="button" aria-live="polite">Copiar CLABE</button>
+        </div>
       </section>
       <section class="rsvp-card unfold-card" aria-labelledby="rsvp-title">
         <span class="rsvp-flourish" aria-hidden="true">❧</span>

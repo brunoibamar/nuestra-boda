@@ -470,7 +470,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--rose); outline-
 .envelope-stage { z-index:1; }
 .envelope-stage:before,.envelope-stage:after {
   content:""; position:absolute; z-index:8; pointer-events:none; width:40%; height:45%;
-  background:url("assets/botanical-olive-garland.png") no-repeat left center / 220% auto;
+  background:url("assets/botanical-olive-garland.webp") no-repeat left center / 220% auto;
   opacity:.74; filter:drop-shadow(0 3px 4px #46503c20);
 }
 .envelope-stage:before { left:-12%; top:-20%; transform:rotate(-16deg); }
@@ -535,7 +535,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--rose); outline-
 .envelope-back {
   background:
     linear-gradient(145deg,#fffdf52b,#b3b89114),
-    url("assets/floral-envelope-lining.png") center / 188px 188px repeat;
+    url("assets/floral-envelope-lining.webp") center / 188px 188px repeat;
 }
 .envelope-inscription {
   background:linear-gradient(145deg,#fffdf3e8,#f5f0dfed);
@@ -546,7 +546,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--rose); outline-
   position:absolute;
   z-index:-1;
   inset:0;
-  background:url("assets/floral-envelope-lining.png") center / 164px 164px repeat;
+  background:url("assets/floral-envelope-lining.webp") center / 164px 164px repeat;
   opacity:.42;
   pointer-events:none;
 }
@@ -799,7 +799,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--rose); outline-
   border:1px solid #d0c5a6;
   background:
     linear-gradient(145deg,#fffdf52b,#b3b89114),
-    url("assets/floral-envelope-lining.png") center / 156px 156px repeat;
+    url("assets/floral-envelope-lining.webp") center / 156px 156px repeat;
 }
 .envelope-pocket {
   background:linear-gradient(150deg,#fffdf7,#eee9dc);
@@ -1000,7 +1000,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--rose); outline-
 .timeline-card {
   background:
     linear-gradient(145deg,rgba(255,254,248,.91),rgba(239,231,211,.84)),
-    url("assets/khaki-paper-texture.png") center / 420px auto repeat;
+    url("assets/khaki-paper-texture.webp") center / 420px auto repeat;
   border-color: #d8cdb4;
   box-shadow: 0 8px 24px rgba(69,61,44,.09), inset 0 0 0 5px rgba(255,255,255,.32);
 }
@@ -1026,7 +1026,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--rose); outline-
   border-radius: 5px;
   background:
     linear-gradient(145deg,rgba(255,252,239,.78),rgba(226,215,188,.58)),
-    url("assets/khaki-paper-texture.png") center / 300px auto repeat;
+    url("assets/khaki-paper-texture.webp") center / 300px auto repeat;
   box-shadow: 0 4px 12px rgba(74,65,47,.08), inset 0 0 0 3px rgba(255,255,255,.3);
   text-align: center;
   opacity: 1;
@@ -1105,7 +1105,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--rose); outline-
   display:block;
   background:
     linear-gradient(145deg,rgba(196,187,150,.28),rgba(27,34,28,.16)),
-    url("assets/floral-envelope-lining.png") center / 155px 155px repeat,
+    url("assets/floral-envelope-lining.webp") center / 155px 155px repeat,
     linear-gradient(145deg,#777c61,#353c31);
   border:1px solid rgba(222,212,177,.8);
   filter:drop-shadow(0 2px 4px rgba(0,0,0,.2));
@@ -1139,7 +1139,7 @@ html, body { background:#101410; color:#eee9dc; }
   color:#eee9dc;
   background:
     linear-gradient(180deg,rgba(14,18,15,.92),rgba(20,25,20,.96)),
-    url("assets/botanical-callalily-bg.png") center top / cover fixed;
+    url("assets/botanical-callalily-bg.webp") center top / cover fixed;
   border-color:#363d32 !important;
   box-shadow:0 12px 60px rgba(0,0,0,.42);
 }
@@ -1243,7 +1243,7 @@ html, body { background:#101410; color:#eee9dc; }
   border-color:#94865f;
   background:
     linear-gradient(rgba(18,23,19,.93),rgba(20,25,21,.96)),
-    url("assets/botanical-callalily-bg.png") center / cover;
+    url("assets/botanical-callalily-bg.webp") center / cover;
 }
 .story-dialog .eyebrow { color:#c7b57e; }
 .story-dialog h2 { color:#e1d3ae; }
@@ -1286,7 +1286,7 @@ html, body { background:#101410; color:#eee9dc; }
   border-radius:8px;
   background:
     linear-gradient(145deg,rgba(32,40,31,.78),rgba(19,24,20,.8)),
-    url("assets/floral-envelope-lining.png") center / 155px 155px repeat,
+    url("assets/floral-envelope-lining.webp") center / 155px 155px repeat,
     linear-gradient(145deg,#73795e,#343b31);
   box-shadow:inset 0 0 0 4px rgba(237,224,190,.13),0 3px 8px rgba(0,0,0,.25);
 }
@@ -1363,7 +1363,7 @@ html, body { background:#101410; color:#eee9dc; }
 .invitation {
   background:
     linear-gradient(180deg,rgba(14,18,15,.88),rgba(14,18,15,.91)),
-    url("assets/botanical-callalily-bg.png") center top / cover fixed;
+    url("assets/botanical-callalily-bg.webp") center top / cover fixed;
 }
 .invitation .date-ribbon,
 .invitation .detail-card:not(.rsvp-card),
@@ -1374,7 +1374,7 @@ html, body { background:#101410; color:#eee9dc; }
   background-color:#cfc29c;
   background-image:
     linear-gradient(145deg,rgba(244,237,214,.68),rgba(174,159,119,.26)),
-    url("assets/crumpled-khaki-paper.png");
+    url("assets/crumpled-khaki-paper.webp");
   background-position:center,center;
   background-size:cover,430px 430px;
   box-shadow:0 9px 24px rgba(0,0,0,.28),inset 0 0 0 4px rgba(255,252,231,.24);
@@ -1405,7 +1405,7 @@ html, body { background:#101410; color:#eee9dc; }
 .invitation .attire-group {
   background-image:
     linear-gradient(145deg,rgba(244,237,214,.68),rgba(174,159,119,.26)),
-    url("assets/crumpled-khaki-paper.png");
+    url("assets/crumpled-khaki-paper.webp");
   background-position:center,center;
   background-size:cover,430px 430px;
 }
@@ -1425,7 +1425,7 @@ html, body { background:#101410; color:#eee9dc; }
 .invitation .photo-showcase {
   background-image:
     linear-gradient(145deg,rgba(244,237,214,.68),rgba(174,159,119,.26)),
-    url("assets/crumpled-khaki-paper.png") !important;
+    url("assets/crumpled-khaki-paper.webp") !important;
   background-color:#cfc29c;
 }
 .invitation .photo-showcase h2 { color:#494633; }
@@ -1501,8 +1501,8 @@ html, body { background:#101410; color:#eee9dc; }
   background-color:#d6caab;
   background-image:
     linear-gradient(145deg,rgba(247,241,222,.58),rgba(174,158,115,.18)),
-    url("assets/crumpled-khaki-paper.png"),
-    url("assets/floral-envelope-lining.png");
+    url("assets/crumpled-khaki-paper.webp"),
+    url("assets/floral-envelope-lining.webp");
   background-position:center,center,center;
   background-size:cover,360px 360px,180px 180px;
   box-shadow:0 13px 25px rgba(0,0,0,.42),inset 0 0 0 5px rgba(255,252,233,.35);
@@ -1541,7 +1541,7 @@ html, body { background:#101410; color:#eee9dc; }
   color:#403d31;
   background-image:
     linear-gradient(145deg,rgba(244,237,214,.7),rgba(174,159,119,.24)),
-    url("assets/crumpled-khaki-paper.png");
+    url("assets/crumpled-khaki-paper.webp");
   background-color:#cfc29c;
   background-size:cover,430px 430px;
 }
@@ -1585,7 +1585,6 @@ html, body { background:#101410; color:#eee9dc; }
 .photo-frame:after {
   inset: -22px;
   z-index: 12;
-  background-image: url("assets/peony-tulip-frame-compact.png");
   background-position: center;
   background-size: 100% 100%;
   background-repeat: no-repeat;
@@ -1625,7 +1624,7 @@ html, body { background-color:#d8d2bc; }
   background:
     radial-gradient(ellipse at 50% 0,rgba(207,198,158,.18),transparent 38%),
     linear-gradient(180deg,rgba(85,98,69,.88),rgba(72,84,60,.91)),
-    url("assets/botanical-callalily-bg.png") center top / cover fixed;
+    url("assets/botanical-callalily-bg.webp") center top / cover fixed;
 }
 .invitation-header .eyebrow { color:#d8cba2 !important; }
 .invitation-header .script-names { color:#f8f3e5 !important; }
@@ -1636,7 +1635,7 @@ html, body { background-color:#d8d2bc; }
   background-color:#d1c49e;
   background-image:
     linear-gradient(145deg,rgba(247,242,222,.72),rgba(177,163,120,.31)),
-    url("assets/crumpled-khaki-paper.png");
+    url("assets/crumpled-khaki-paper.webp");
   background-size:cover,420px 420px;
 }
 .gift-card h2 { color:#526248; }
@@ -1675,3 +1674,77 @@ html, body { background-color:#d8d2bc; }
 @media (max-width:420px) {
   .gift-card { padding-left:20px; padding-right:20px; }
 }
+
+
+/* ===== Marcos de fotos: paspartú marfil parejo y una flor por esquina, sin estirarse. ===== */
+.photo-frame,
+.photo-showcase .photo-frame,
+.invitation .photo-showcase .photo-frame,
+.invitation .distributed-photo-frame,
+.story-photo-frame {
+  --mat:12px;
+  --vuelo:18px;
+  box-sizing:border-box;
+  border:var(--mat) solid #fbf7ea;
+  outline:0;
+  border-radius:2px;
+  background:#fbf7ea;
+  box-shadow:0 0 0 1px #b9aa7f,0 14px 28px rgba(52,46,28,.28);
+}
+.photo-frame:before,
+.photo-showcase .photo-frame:before,
+.distributed-photo-frame:before {
+  content:"";
+  position:absolute;
+  z-index:4;
+  inset:-5px;
+  border:1px solid #c9bb92;
+  border-radius:0;
+  pointer-events:none;
+}
+.photo-frame:after {
+  inset:calc((var(--mat) + var(--vuelo)) * -1);
+  background:
+    url("assets/flor-tl.webp") left top / 36% auto no-repeat,
+    url("assets/flor-tr.webp") right top / 36% auto no-repeat,
+    url("assets/flor-bl.webp") left bottom / 36% auto no-repeat,
+    url("assets/flor-br.webp") right bottom / 36% auto no-repeat;
+}
+.photo-gallery-frame { width:min(68vw,300px); margin:34px auto 62px; transform:none; }
+.venue-photo-frame { width:min(62vw,250px); margin:44px auto 68px; transform:none; }
+.memory-photo-frame { width:min(62vw,250px); margin:36px auto 68px; transform:none; }
+.closing-photo-frame { width:min(56vw,225px); margin:26px auto 68px; transform:none; }
+.story-photo-frame { --vuelo:14px; width:min(62vw,280px); margin:30px auto 60px; }
+.story-photo-frame .replaceable-photo { object-fit:cover; }
+/* El texto va debajo del marco, para que nunca choque con las flores. */
+.photo-frame .photo-frame-caption {
+  bottom:calc((var(--mat) + var(--vuelo) + 24px) * -1);
+  left:-24px;
+  right:-24px;
+  color:#5a5542;
+  font-size:1rem;
+  line-height:1.2;
+}
+.photo-interlude .photo-frame { transform:translateY(16px) scale(.95); }
+.photo-interlude.is-visible .photo-frame { transform:none; }
+.photo-interlude .photo-frame-caption { display:none; }
+.photo-interlude .photo-note { margin-top:44px; }
+.photo-frame .photo-open-hint { bottom:16px; color:#fffdf4; background:#36432fdb; }
+
+/* Texto del cierre legible sobre el papel. */
+.invitation .closing-card .closing-date { color:#5f573a !important; font-size:.75rem !important; }
+.invitation .closing-card .script-signoff span { color:#8a7440; }
+
+/* ===== Transferencia dentro de la mesa de regalos ===== */
+.transfer { margin:30px auto 0; padding-top:26px; max-width:360px; border-top:1px solid #a99b70; }
+.transfer[hidden] { display:none; }
+.gift-card .transfer h3 { margin:0 0 8px; color:#526248; font:500 1.65rem/1.15 var(--serif); }
+.gift-card .transfer p { color:#514e3f; }
+.transfer dl { margin:18px 0 0; padding:6px 18px; border:1px solid #b3a57b; border-radius:4px; background:rgba(251,247,234,.72); text-align:left; }
+.transfer dl > div { padding:11px 0; }
+.transfer dl > div + div { border-top:1px solid #cfc29c; }
+.transfer dt { color:#6a6040; font:500 .75rem var(--sans); }
+.transfer dd { margin:3px 0 0; color:#403d2d; font:500 1.05rem/1.35 var(--sans); overflow-wrap:anywhere; font-variant-numeric:tabular-nums; }
+#transfer-clabe { font-size:clamp(.88rem,4.1vw,1.05rem); white-space:nowrap; }
+.transfer-copy { min-height:44px; cursor:pointer; }
+.transfer-copy:focus-visible { outline:3px solid #526248; outline-offset:4px; }
