@@ -15,9 +15,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=marcos-14">
-  <script src="datos-transferencia.js?v=marcos-14" defer></script>
-  <script src="app.js?v=marcos-14" defer></script>
+  <link rel="stylesheet" href="style.css?v=musica-15">
+  <script src="datos-transferencia.js?v=musica-15" defer></script>
+  <script src="app.js?v=musica-15" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#invitacion">Saltar a los detalles de la invitación</a>
@@ -27,7 +27,6 @@
         <img class="realistic-botanical-bg" src="assets/botanical-callalily-bg.webp" alt="">
         <img class="botanical-garland opening-garland" src="assets/botanical-olive-garland.webp" alt="" aria-hidden="true">
       </div>
-      <button class="music-control" id="music-control" type="button" aria-label="La música comenzará al abrir el sobre" aria-pressed="false" hidden><span class="music-control-icon" aria-hidden="true">♫</span><span id="music-label">Pausar música</span></button>
       <div class="opening-copy">
         <p class="opening-instruction">Toca el sello tres veces para abrir la invitación</p>
       </div>
@@ -290,6 +289,9 @@
       <div class="paper-edge paper-edge-bottom" aria-hidden="true"></div>
     </section>
   </main>
+  <button class="music-control" id="music-control" type="button" aria-label="Silenciar la música" title="Silenciar la música" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="speaker" d="M4 9.5v5h3.4L12 18.6V5.4L7.4 9.5H4Z"/><path class="waves" d="M15.2 9.2a4 4 0 0 1 0 5.6M17.8 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="mute" d="m15.6 9.6 4.8 4.8m0-4.8-4.8 4.8"/></svg>
+  </button>
   <audio id="background-music" preload="none"></audio>
   <footer class="site-footer">Hecho con cariño para celebrar a Astrid y Daniel</footer>
 </body>

@@ -8,11 +8,9 @@ Toca el sello tres veces. Vibra en Android cuando el dispositivo lo permite y mu
 
 ## Música
 
-El control flotante aparece al abrir el sobre y permite pausar o continuar. El reproductor es local, sin video ni letra. El archivo se espera en:
+La canción comienza al abrir el sobre. El botón de la esquina la silencia o la activa y permanece durante toda la invitación; si alguien la silencia, no vuelve a sonar sola. Para cambiar la canción se reemplaza este archivo y se sube el número de versión en app.js:
 
-assets/thinking-out-loud.flac
-
-Si el archivo aún no está presente, el control indicará que falta agregarlo. La versión anterior del Canva usaba un video de YouTube que podía mostrar anuncios.
+assets/musica-boda.mp3
 
 ## Fotografías
 

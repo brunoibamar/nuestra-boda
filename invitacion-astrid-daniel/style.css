@@ -1748,3 +1748,39 @@ html, body { background-color:#d8d2bc; }
 #transfer-clabe { font-size:clamp(.88rem,4.1vw,1.05rem); white-space:nowrap; }
 .transfer-copy { min-height:44px; cursor:pointer; }
 .transfer-copy:focus-visible { outline:3px solid #526248; outline-offset:4px; }
+
+
+/* Botón de música: siempre en la esquina, del sobre al final. */
+.music-control {
+  position:fixed;
+  z-index:40;
+  top:auto;
+  left:auto;
+  right:calc(16px + env(safe-area-inset-right));
+  bottom:calc(16px + env(safe-area-inset-bottom));
+  display:grid;
+  width:50px;
+  height:50px;
+  min-width:0;
+  padding:0;
+  place-items:center;
+  border:1px solid #b9aa7f;
+  border-radius:50%;
+  color:#4d614b;
+  background:#fbf7ea;
+  box-shadow:0 6px 18px rgba(30,34,20,.32);
+  opacity:1;
+  transform:none;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.music-control[hidden] { display:none; }
+.music-control svg { width:27px; height:27px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.music-control .speaker { fill:currentColor; }
+.music-control .waves { display:none; }
+.music-control.is-playing .waves { display:inline; }
+.music-control.is-playing .mute { display:none; }
+.music-control:not(.is-playing) { color:#8a7440; }
+.music-control:active { transform:scale(.94); }
+.music-control:focus-visible { outline:3px solid #fbf7ea; outline-offset:3px; }
+.site-footer { padding-bottom:calc(84px + env(safe-area-inset-bottom)) !important; }

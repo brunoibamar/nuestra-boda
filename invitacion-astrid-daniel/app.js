@@ -8,11 +8,10 @@ const invitation = document.getElementById("invitacion");
 const replayButton = document.getElementById("replay-invitation");
 const music = document.getElementById("background-music");
 const musicControl = document.getElementById("music-control");
-const musicLabel = document.getElementById("music-label");
 const storyDialog = document.getElementById("photo-story");
 const photoTrigger = document.getElementById("main-photo-trigger");
 const closeStory = document.getElementById("close-photo-story");
-const musicPath = "assets/thinking-out-loud.mp3";
+const musicPath = "assets/musica-boda.mp3?v=1";
 let hasOpened = false;
 let tapCount = 0;
 let musicUnavailableState = false;
@@ -32,53 +31,57 @@ function prepareReplaceablePhotos() {
   });
 }
 
+// El botón vive fuera del sobre para quedarse en la esquina durante toda la invitación.
+let guestMuted = false;
+let pausedByTab = false;
+
 function setMusicState(playing) {
   if (musicUnavailableState) return;
+  const label = playing ? "Silenciar la música" : "Activar la música";
   musicControl.classList.toggle("is-playing", playing);
-  musicControl.setAttribute("aria-pressed", String(playing));
-  musicLabel.textContent = playing ? "Pausar música" : "Continuar música";
-  musicControl.setAttribute("aria-label", playing ? "Pausar música" : "Continuar música");
+  musicControl.setAttribute("aria-label", label);
+  musicControl.title = label;
 }
 
 function musicUnavailable() {
   musicUnavailableState = true;
-  musicControl.disabled = true;
-  musicControl.classList.remove("is-playing");
-  musicLabel.textContent = "Canción no disponible";
-  musicControl.setAttribute("aria-label", "Agrega el archivo de música para escuchar la canción sin anuncios");
+  musicControl.hidden = true;
 }
 
-async function startMusic() {
-  musicUnavailableState = false;
-  musicControl.hidden = false;
-  musicLabel.textContent = "Cargando música…";
+async function playMusic() {
   if (!music.getAttribute("src")) music.src = musicPath;
   try {
     await music.play();
-    musicControl.disabled = false;
-    setMusicState(true);
   } catch {
-    musicUnavailable();
+    setMusicState(false);
   }
 }
 
-music.addEventListener("play", () => setMusicState(true));
-music.addEventListener("pause", () => {
-  if (!musicUnavailableState && music.getAttribute("src")) setMusicState(false);
-});
-music.addEventListener("error", musicUnavailable);
+function startMusic() {
+  if (musicUnavailableState) return;
+  musicControl.hidden = false;
+  setMusicState(!guestMuted);
+  if (!guestMuted) playMusic();
+}
 
-musicControl.addEventListener("click", async () => {
-  if (music.paused) {
-    try {
-      await music.play();
-      musicControl.disabled = false;
-      setMusicState(true);
-    } catch {
-      musicUnavailable();
-    }
-  } else {
+music.addEventListener("play", () => setMusicState(true));
+music.addEventListener("pause", () => setMusicState(false));
+music.addEventListener("error", () => { if (music.getAttribute("src")) musicUnavailable(); });
+
+musicControl.addEventListener("click", () => {
+  guestMuted = !music.paused;
+  if (guestMuted) music.pause();
+  else playMusic();
+});
+
+// Si la persona cambia de aplicación o bloquea el teléfono, la canción no sigue sonando.
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && !music.paused) {
+    pausedByTab = true;
     music.pause();
+  } else if (!document.hidden && pausedByTab) {
+    pausedByTab = false;
+    if (!musicControl.hidden && !guestMuted) playMusic();
   }
 });
 
@@ -137,12 +140,6 @@ function returnToEnvelope() {
     music.currentTime = 0;
   }
   musicControl.hidden = true;
-  musicUnavailableState = false;
-  musicControl.disabled = false;
-  musicControl.classList.remove("is-playing");
-  musicLabel.textContent = "Pausar música";
-  musicControl.setAttribute("aria-pressed", "false");
-  musicControl.setAttribute("aria-label", "La música comenzará al abrir el sobre");
   invitation.classList.remove("is-unfolding");
   invitation.hidden = true;
   invitation.setAttribute("aria-hidden", "true");
