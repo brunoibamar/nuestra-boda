@@ -116,3 +116,4 @@
 /* Ajustes: sin franja lateral y con aire en las notas de vestimenta. */
 .invitation:after { display:none; }
 .attire-group .attire-note { padding:12px !important; }
+@media (max-height:640px) { .tarjeta-texto { gap:4px; } .tarjeta-texto strong { font-size:2.6rem; } .tarjeta-texto em { font-size:1rem; } }
