@@ -1,9 +1,6 @@
 const opening = document.getElementById("inicio");
-const stage = document.getElementById("envelope-stage");
 const seal = document.getElementById("wax-seal");
-const inscription = document.getElementById("envelope-inscription");
 const note = document.getElementById("opening-note");
-const photoInterlude = document.getElementById("photo-interlude");
 const invitation = document.getElementById("invitacion");
 const replayButton = document.getElementById("replay-invitation");
 const music = document.getElementById("background-music");
@@ -39,6 +36,7 @@ function setMusicState(playing) {
   if (musicUnavailableState) return;
   const label = playing ? "Silenciar la música" : "Activar la música";
   musicControl.classList.toggle("is-playing", playing);
+  movimiento.notas(musicControl, playing);
   musicControl.setAttribute("aria-label", label);
   musicControl.title = label;
 }
@@ -85,53 +83,26 @@ document.addEventListener("visibilitychange", () => {
   }
 });
 
-function revealPhoto() {
-  photoInterlude.hidden = false;
-  requestAnimationFrame(() => photoInterlude.classList.add("is-visible"));
-}
-
 async function openInvitation() {
   if (hasOpened) return;
   tapCount += 1;
-  if (navigator.vibrate) navigator.vibrate(tapCount >= 3 ? [45, 25, 65] : 45);
-  stage.classList.remove("seal-tap-1", "seal-tap-2");
+  if (navigator.vibrate) navigator.vibrate([0, 18, 40][tapCount - 1] ? [18 * tapCount, 20, 12] : [30, 25, 70]);
   if (tapCount < 3) {
-    stage.classList.add("seal-tap-" + tapCount);
-    note.textContent = tapCount === 1 ? "El sello cede… tócalo otra vez" : "Un último toque para abrir";
+    movimiento.golpe(tapCount);
+    note.textContent = tapCount === 1 ? "Se está cuarteando… otra vez" : "Un último toque";
     return;
   }
-
   hasOpened = true;
   seal.disabled = true;
-  note.textContent = "El sello se abre y nuestra historia comienza…";
-  opening.classList.add("is-opening");
-  stage.classList.add("is-opening");
+  note.textContent = "";
   startMusic();
-
-  await wait(820);
-  stage.classList.add("show-inscription");
-  inscription.setAttribute("aria-hidden", "false");
-  note.textContent = "La invitación se abre…";
-  await wait(2500);
-
-  revealPhoto();
-  opening.classList.add("is-names-leaving");
-  await wait(3000);
-
-  photoInterlude.classList.add("is-returning");
-  stage.classList.add("photo-returning");
-  note.textContent = "La invitación se despliega…";
-  await wait(760);
-  photoInterlude.hidden = true;
-  photoInterlude.classList.remove("is-visible", "is-leaving", "is-returning");
-
-  opening.classList.add("is-hidden");
-  invitation.hidden = false;
-  invitation.setAttribute("aria-hidden", "false");
-  requestAnimationFrame(() => {
-    invitation.classList.add("is-unfolding");
-    window.scrollTo({ top: 0, behavior: "smooth" });
+  await movimiento.abrirSobre(() => {
+    invitation.hidden = false;
+    invitation.setAttribute("aria-hidden", "false");
+    window.scrollTo(0, 0);
   });
+  opening.classList.add("is-hidden");
+  invitation.classList.add("is-open");
 }
 
 function returnToEnvelope() {
@@ -140,20 +111,16 @@ function returnToEnvelope() {
     music.currentTime = 0;
   }
   musicControl.hidden = true;
-  invitation.classList.remove("is-unfolding");
+  invitation.classList.remove("is-open");
   invitation.hidden = true;
   invitation.setAttribute("aria-hidden", "true");
-  photoInterlude.hidden = true;
-  photoInterlude.classList.remove("is-visible", "is-leaving", "is-returning");
-  opening.classList.remove("is-hidden", "is-opening", "is-names-leaving");
-  stage.classList.remove("is-opening", "show-inscription", "photo-returning");
-  inscription.setAttribute("aria-hidden", "true");
+  opening.classList.remove("is-hidden");
+  movimiento.cerrarSobre();
   seal.disabled = false;
-  stage.classList.remove("seal-tap-1", "seal-tap-2");
   tapCount = 0;
-  note.textContent = "Toca el sello tres veces para abrir la invitación";
+  note.textContent = "Toca el sello tres veces";
   hasOpened = false;
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  window.scrollTo(0, 0);
 }
 
 seal.addEventListener("click", openInvitation);
@@ -167,48 +134,7 @@ storyDialog?.addEventListener("click", event => {
   if (event.target === storyDialog) storyDialog.close();
 });
 
-// Las fotos, encabezados, iconos y acciones aparecen desde abajo al entrar en pantalla.
-const risingSelector = ".date-ribbon, .invitation-header > *, .photo-showcase > *, .countdown > *, .venue-card > *, .timeline-card > *, .timeline li, .memory-card > *, .attire-card > *, .attire-group, .pinterest-button, .gift-card > *, .rsvp-card > *, .closing-card > *";
-const risingElements = [...document.querySelectorAll(risingSelector)];
-const revealDelays = new Map();
-risingElements.forEach(element => {
-  element.classList.add("rise-on-scroll");
-  const group = element.parentElement;
-  const position = revealDelays.get(group) || 0;
-  element.style.setProperty("--rise-delay", Math.min(position, 4) * 85 + "ms");
-  revealDelays.set(group, position + 1);
-});
-if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const risingObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-risen");
-        risingObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12, rootMargin: "0px 0px -5% 0px" });
-  risingElements.forEach(element => risingObserver.observe(element));
-} else {
-  risingElements.forEach(element => element.classList.add("is-risen"));
-}
-
 const timeline = document.querySelector(".timeline");
-// Cada sección aparece suavemente cuando entra en pantalla al desplazarse.
-const unfoldCards = [...document.querySelectorAll(".unfold-card")];
-if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const revealObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.08, rootMargin: "0px 0px -7% 0px" });
-  unfoldCards.forEach(card => revealObserver.observe(card));
-} else {
-  unfoldCards.forEach(card => card.classList.add("is-visible"));
-}
-
 const timelineItems = [...document.querySelectorAll(".timeline li")];
 if (timeline && timelineItems.length && "IntersectionObserver" in window) {
   const updateActiveTimeline = () => {
@@ -254,17 +180,23 @@ function updateCountdown() {
   const now = new Date();
   const today = calendarDayInMexico(now);
   if (today >= targetCalendarDay) {
+    countdown.hidden = false;
+    document.getElementById("reloj").hidden = true;
     countdown.textContent = today === targetCalendarDay
       ? "¡Hoy es el gran día!"
       : "¡Gracias por celebrar con nosotros!";
     return;
   }
   const days = Math.round((targetCalendarDay - today) / 86400000);
+  countdown.hidden = true;
+  const clock = document.getElementById("reloj"), left = Math.max(0, weddingDate - now);
+  clock.hidden = false;
+  movimiento.reloj(clock, { d: Math.floor(left / 86400000), h: Math.floor(left / 3600000) % 24, m: Math.floor(left / 60000) % 60, s: Math.floor(left / 1000) % 60 });
   countdown.textContent = days + (days === 1 ? " día" : " días");
 }
 
 updateCountdown();
-window.setInterval(updateCountdown, 60000);
+window.setInterval(() => { if (!document.hidden && !invitation.hidden) updateCountdown(); }, 1000);
 window.addEventListener("focus", updateCountdown);
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden) updateCountdown();

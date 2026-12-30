@@ -4,7 +4,11 @@ Versión móvil inspirada en la invitación de Canva, con identidad de jardín e
 
 ## Apertura
 
-Toca el sello tres veces. Vibra en Android cuando el dispositivo lo permite y muestra pequeñas grietas; al tercer toque se rompe y abre el sobre. Primero aparecen los nombres y la fecha, después la foto permanece tres segundos y regresa visualmente al sobre antes de desplegarse la invitación. «Volver al sobre» reinicia la experiencia.
+Tres toques al sello de cera. El primero lo cuartea un poco, el segundo más y el tercero lo rompe en trozos; la solapa se abre, la foto sale del sobre y se muestra con los nombres antes de entrar a la invitación. «Volver al sobre» reinicia la experiencia. El sello está en sello.js y assets/sello-cera.webp.
+
+## Movimiento
+
+movimiento.js y movimiento.css controlan sobre, pétalos, fotos en 3D, títulos, flores, cuenta regresiva y notas musicales. Si la persona pidió menos movimiento en su teléfono, todo aparece sin animarse.
 
 ## Música
 
