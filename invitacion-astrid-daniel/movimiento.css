@@ -20,7 +20,7 @@
 .sobre-guia { position:relative; z-index:4; min-height:1.6em; margin:0 0 30px; color:#f5efdd; font:italic 1.3rem/1.35 var(--serif); letter-spacing:.02em; text-align:center; text-shadow:0 2px 12px #0d1408; }
 
 /* La ranura recorta la tarjeta mientras sigue dentro del sobre. */
-.sobre-ranura { position:absolute; z-index:2; inset:0; clip-path:inset(-900px -60px 0 -60px); perspective:1200px; }
+.sobre-ranura { position:absolute; z-index:2; inset:0; clip-path:inset(-900px -60px 3px -60px); perspective:1200px; }
 .sobre-ranura.is-out { z-index:9; clip-path:none; }
 .tarjeta { position:absolute; top:6%; left:50%; width:72%; margin:0; padding:3.2%; aspect-ratio:4/5; transform:translate(-50%,0); background:#fbf7ea; box-shadow:0 0 0 1px #b9aa7f,0 18px 44px rgba(5,9,2,.5); will-change:transform; }
 .tarjeta:before { content:""; position:absolute; z-index:2; inset:1.7%; border:1px solid #c9bb92; pointer-events:none; }
