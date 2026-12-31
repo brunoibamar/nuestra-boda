@@ -153,9 +153,9 @@ class WaxSeal {
         }
         ctx.restore();
       };
-      pass("rgba(214,232,190,.62)", open * 1.15, .011, .013);
-      pass("rgba(20,32,16,.55)", open * 1.7, 0, 0);
-      pass("#121c0e", open, 0, 0);
+      pass("rgba(255,232,230,.72)", open * 1.15, .011, .013);
+      pass("rgba(92,38,46,.5)", open * 1.7, 0, 0);
+      pass("#5c2831", open, 0, 0);
     }
   }
 
@@ -185,7 +185,7 @@ class WaxSeal {
       }
       ctx.save();
       ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.shadowColor = "rgba(12,20,8,.6)"; ctx.shadowBlur = 11 * ratio; ctx.shadowOffsetY = 5 * ratio;
+      ctx.shadowColor = "rgba(84,58,44,.5)"; ctx.shadowBlur = 11 * ratio; ctx.shadowOffsetY = 5 * ratio;
       ctx.drawImage(off, 0, 0);
       ctx.restore();
     } else {
@@ -206,14 +206,14 @@ class WaxSeal {
         ctx.translate(.018, .055);
         this.trace(s.poly); ctx.closePath(); ctx.clip();
         paint();
-        ctx.globalCompositeOperation = "source-atop"; ctx.fillStyle = "rgba(18,30,13,.74)"; ctx.fillRect(-2, -2, 4, 4);
+        ctx.globalCompositeOperation = "source-atop"; ctx.fillStyle = "rgba(92,40,48,.72)"; ctx.fillRect(-2, -2, 4, 4);
         ctx.restore();
         ctx.save();
         this.trace(s.poly); ctx.closePath(); ctx.clip();
         paint();
         ctx.globalCompositeOperation = "source-atop";
-        ctx.lineWidth = .035; ctx.strokeStyle = "rgba(205,226,180,.5)"; ctx.stroke();
-        ctx.fillStyle = `rgba(14,24,10,${.42 * (1 - turn)})`; ctx.fillRect(-2, -2, 4, 4);
+        ctx.lineWidth = .035; ctx.strokeStyle = "rgba(255,226,224,.55)"; ctx.stroke();
+        ctx.fillStyle = `rgba(80,34,42,${.42 * (1 - turn)})`; ctx.fillRect(-2, -2, 4, 4);
         ctx.restore();
         ctx.restore();
       }
@@ -222,8 +222,8 @@ class WaxSeal {
       ctx.save();
       ctx.globalAlpha = 1 - c.life;
       ctx.translate(c.x, c.y); ctx.rotate(c.a);
-      ctx.fillStyle = "#1c2c17"; ctx.fillRect(-c.s, -c.s * .7 + .008, c.s * 2, c.s * 1.4);
-      ctx.fillStyle = "#48663c"; ctx.fillRect(-c.s, -c.s * .7, c.s * 2, c.s * 1.1);
+      ctx.fillStyle = "#8a4a53"; ctx.fillRect(-c.s, -c.s * .7 + .008, c.s * 2, c.s * 1.4);
+      ctx.fillStyle = "#d39aa0"; ctx.fillRect(-c.s, -c.s * .7, c.s * 2, c.s * 1.1);
       ctx.restore();
     }
   }
