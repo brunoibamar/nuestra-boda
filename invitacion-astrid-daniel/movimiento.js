@@ -79,7 +79,7 @@ const movimiento = (() => {
     canvas.className = "petalos"; canvas.setAttribute("aria-hidden", "true"); document.body.append(canvas);
     let W, H, ratio, last = 0, scroll = 0, push = 0;
     const size = () => { ratio = Math.min(2, window.devicePixelRatio || 1); W = window.innerWidth; H = window.innerHeight; canvas.width = W * ratio; canvas.height = H * ratio; };
-    const tones = [["#fffaf0", "#e9dcc3"], ["#f9ece6", "#dfc0b5"], ["#f6f0dd", "#d8cba2"], ["#a9b892", "#74865f"]];
+    const tones = [["#fffaf0", "#e9dcc3"], ["#f9ece6", "#dfc0b5"], ["#f6cfcf", "#d99c9f"], ["#8fa277", "#5f7350"]];
     const make = (x, y, extra = {}) => ({ x, y, z: .5 + Math.random() * .8, a: Math.random() * 6.3, f: Math.random() * 6.3, va: (Math.random() - .5) * 1.6, vf: .8 + Math.random() * 1.8, vx: (Math.random() - .5) * 14, vy: 16 + Math.random() * 24, w: Math.random() * 6.3, tone: tones[Math.floor(Math.random() * 3.35)], ...extra });
     size(); window.addEventListener("resize", size);
     for (let i = 0; i < 8; i += 1) list.push(make(Math.random() * W, Math.random() * H));
@@ -189,7 +189,7 @@ const movimiento = (() => {
       if (document.hidden || button.hidden) return;
       const s = document.createElement("span"), side = n % 2 ? 1 : -1; n += 1;
       s.className = "nota"; s.textContent = ["♪", "♫", "♩", "♬"][n % 4]; s.setAttribute("aria-hidden", "true");
-      s.style.color = ["#fbf7ea", "#e3d09a", "#cfdabf"][n % 3]; button.append(s);
+      s.style.color = ["#40533c", "#a85f64", "#6b5526"][n % 3]; button.append(s);
       s.animate([{ transform: "translate(-50%,0) scale(.3) rotate(0)", opacity: 0 }, { transform: `translate(calc(-50% + ${side * 9}px),-34px) scale(1) rotate(${side * 14}deg)`, opacity: 1, offset: .28 }, { transform: `translate(calc(-50% + ${side * -7 - 8}px),-78px) scale(1.05) rotate(${side * -12}deg)`, opacity: .85, offset: .65 }, { transform: `translate(calc(-50% + ${side * 10 - 14}px),-122px) scale(.8) rotate(${side * 18}deg)`, opacity: 0 }], { duration: 2600, easing: "ease-out" }).finished.then(() => s.remove(), () => s.remove());
     };
     one(); noteTimer = window.setInterval(one, 780);
