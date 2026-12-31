@@ -122,10 +122,11 @@ const movimiento = (() => {
   $$(".detail-card, .rsvp-card, .closing-card, .date-ribbon, .countdown").forEach((c) => c.classList.add("sale", "sale-tarjeta"));
   const groups = ".photo-showcase, .venue-card, .timeline-card, .memory-card, .attire-group, .gift-card, .transfer, .rsvp-card, .closing-card, .invitation-header, .countdown";
   $$(groups).forEach((g) => [...g.children].forEach((e, i) => {
-    if (e.matches("h2, .photo-frame, .timeline, .attire-grid, .transfer, dialog, .sale")) return;
+    if (e.matches("h2, .photo-frame, .timeline, .attire-grid, .transfer, .lugar-fotos, dialog, .sale")) return;
     e.classList.add("sale"); e.style.setProperty("--d", `${Math.min(i, 6) * 90}ms`);
   }));
   $$(".color-tags").forEach((g) => [...g.children].forEach((e, i) => { e.classList.add("sale", "sale-tono"); e.style.setProperty("--d", `${i * 70}ms`); }));
+  $$(".lugar-fotos > *").forEach((e, i) => e.classList.add("sale", i === 0 ? "sale-izq" : "sale-der"));
   $$(".timeline li").forEach((e, i) => e.classList.add("sale", i % 2 ? "sale-der" : "sale-izq"));
 
   // Ramos que brotan en las esquinas de cada tarjeta.
@@ -146,7 +147,7 @@ const movimiento = (() => {
     const glare = document.createElement("span"); glare.className = "destello"; glare.setAttribute("aria-hidden", "true"); f.append(glare);
     return { f, glare, side: i % 2 ? 1 : -1, now: null, img: $("img", f) };
   });
-  const venue = $(".venue-visual");
+  const lugar = $$(".lugar-foto img");
   if (!calm) {
     const loop = () => {
       requestAnimationFrame(loop);
@@ -164,7 +165,7 @@ const movimiento = (() => {
         o.glare.style.backgroundPosition = `${50 + p * 75}% 0`;
         if (o.img) o.img.style.transform = `scale(1.1) translateY(${p * -3.2}%)`;
       });
-      if (venue) { const r = venue.getBoundingClientRect(), p = clamp((r.top + r.height / 2 - H * .5) / (H * .6), -1, 1); venue.style.setProperty("--p", p.toFixed(3)); }
+      lugar.forEach((img) => { const r = img.parentElement.getBoundingClientRect(); if (r.bottom < -80 || r.top > H + 80) return; const p = clamp((r.top + r.height / 2 - H * .5) / (H * .6), -1, 1); img.style.transform = `scale(1.07) translateY(${(p * -2.8).toFixed(2)}%)`; });
     };
     requestAnimationFrame(loop);
   }
